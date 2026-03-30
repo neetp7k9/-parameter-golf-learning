@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parameter Golf - Knowledge Base</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --surface3: #22223a;
+    --border: #2a2a3a;
+    --text: #e0e0e8;
+    --text-dim: #8888a0;
+    --text-bright: #ffffff;
+    --accent: #6c5ce7;
+    --accent2: #a29bfe;
+    --green: #00b894;
+    --green-dim: #00b89422;
+    --orange: #fdcb6e;
+    --orange-dim: #fdcb6e18;
+    --red: #e17055;
+    --red-dim: #e1705518;
+    --blue: #74b9ff;
+    --blue-dim: #74b9ff18;
+    --cyan: #81ecec;
+    --purple: #b388ff;
+    --purple-dim: #b388ff18;
+    --yellow: #ffeaa7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Top bar */
+  .top-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0.8rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px); background: rgba(18,18,26,0.9); }
+  .top-bar h1 { font-size: 1rem; background: linear-gradient(135deg, #fff, var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .top-bar nav { display: flex; gap: 0.25rem; }
+  .top-bar nav a { color: var(--text-dim); font-size: 0.78rem; padding: 0.4rem 0.8rem; border-radius: 6px; }
+  .top-bar nav a:hover { color: var(--text); background: var(--surface2); text-decoration: none; }
+
+  /* Hero */
+  .hero-sm { padding: 5rem 2rem 3rem; text-align: center; max-width: 800px; margin: 0 auto; }
+  .hero-sm h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; background: linear-gradient(135deg, #fff 0%, var(--accent2) 60%, var(--cyan) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sm p { color: var(--text-dim); font-size: 1.05rem; max-width: 600px; margin: 0 auto; }
+
+  /* Sections */
+  section { max-width: 900px; margin: 0 auto; padding: 4rem 2rem; }
+  section + section { border-top: 1px solid var(--border); }
+  .section-label { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.5rem; }
+  h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem; }
+  h3 { font-size: 1.2rem; font-weight: 600; margin: 2.5rem 0 1rem; color: var(--text-bright); }
+  h4 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--accent2); }
+  .section-desc { color: var(--text-dim); margin-bottom: 2.5rem; max-width: 700px; font-size: 0.95rem; }
+
+  /* Concept box */
+  .concept { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 2rem; margin-bottom: 1.5rem; }
+  .concept:hover { border-color: #3a3a5a; }
+  .concept-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+  .concept-num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; flex-shrink: 0; }
+  .concept-num.green { background: var(--green-dim); color: var(--green); border: 1px solid var(--green); }
+  .concept-num.blue { background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue); }
+  .concept-num.purple { background: var(--purple-dim); color: var(--purple); border: 1px solid var(--purple); }
+  .concept-num.orange { background: var(--orange-dim); color: var(--orange); border: 1px solid var(--orange); }
+  .concept-num.red { background: var(--red-dim); color: var(--red); border: 1px solid var(--red); }
+  .concept-title { font-size: 1.1rem; font-weight: 700; flex: 1; }
+  .concept-score { text-align: right; }
+  .concept-bpb { font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .concept-bpb.best { color: var(--green); }
+  .concept-delta { font-size: 0.78rem; display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-weight: 600; background: var(--green-dim); color: var(--green); }
+  .concept-date { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.15rem; }
+
+  /* Explanation blocks */
+  .explain { font-size: 0.92rem; color: var(--text-dim); }
+  .explain p { margin-bottom: 0.75rem; }
+  .explain strong { color: var(--text); }
+
+  .analogy { background: var(--surface2); border-left: 3px solid var(--cyan); padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1.25rem 0; font-size: 0.9rem; }
+  .analogy .analogy-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--cyan); margin-bottom: 0.35rem; font-weight: 600; }
+  .analogy p { color: var(--text-dim); margin-bottom: 0.4rem; }
+  .analogy p:last-child { margin-bottom: 0; }
+
+  .why-box { background: var(--surface2); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1.25rem 0; font-size: 0.9rem; }
+  .why-box .why-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent2); margin-bottom: 0.35rem; font-weight: 600; }
+
+  .result-box { background: var(--green-dim); border-left: 3px solid var(--green); padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1.25rem 0; font-size: 0.9rem; }
+  .result-box .result-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--green); margin-bottom: 0.35rem; font-weight: 600; }
+
+  .warning-box { background: var(--orange-dim); border-left: 3px solid var(--orange); padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1.25rem 0; font-size: 0.9rem; }
+  .warning-box .warning-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--orange); margin-bottom: 0.35rem; font-weight: 600; }
+
+  /* Visual diagrams */
+  .diagram { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin: 1.25rem 0; font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 0.78rem; line-height: 1.6; overflow-x: auto; white-space: pre; color: var(--text-dim); }
+  .diagram .hl { color: var(--green); font-weight: 600; }
+  .diagram .hl2 { color: var(--orange); font-weight: 600; }
+  .diagram .hl3 { color: var(--accent2); font-weight: 600; }
+  .diagram .dim { color: #555; }
+
+  /* Ablation tables */
+  .abl { margin: 1.25rem 0; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+  .abl table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .abl th { text-align: left; padding: 0.6rem 1rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); background: var(--surface2); }
+  .abl td { padding: 0.6rem 1rem; border-top: 1px solid var(--border); }
+  .abl .good { color: var(--green); font-weight: 600; }
+  .abl .bad { color: var(--red); }
+  .abl tr:hover td { background: var(--surface); }
+
+  /* Tags */
+  .tag { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 4px; font-size: 0.68rem; font-weight: 600; margin-right: 0.2rem; }
+  .tag.eval { background: var(--orange-dim); color: var(--orange); }
+  .tag.arch { background: var(--blue-dim); color: var(--blue); }
+  .tag.quant { background: var(--purple-dim); color: var(--purple); }
+  .tag.train { background: var(--green-dim); color: var(--green); }
+
+  /* Category summary */
+  .cat-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 2rem 0; }
+  .cat-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+  .cat-item h4 { font-size: 0.88rem; margin-bottom: 0.5rem; }
+  .cat-item p { font-size: 0.82rem; color: var(--text-dim); }
+  .cat-item .cat-bpb { font-size: 0.78rem; font-weight: 600; color: var(--green); margin-top: 0.5rem; }
+
+  /* Quote */
+  .quote { border-left: 3px solid var(--orange); padding: 0.75rem 1.25rem; margin: 1rem 0; font-size: 0.88rem; color: var(--text-dim); font-style: italic; background: var(--surface2); border-radius: 0 8px 8px 0; }
+  .quote .author { font-style: normal; color: var(--text-dim); font-size: 0.78rem; margin-top: 0.3rem; display: block; }
+
+  /* Progress bar visual */
+  .progress-visual { margin: 2rem 0; }
+  .pv-bar { height: 32px; border-radius: 8px; background: var(--surface2); position: relative; overflow: hidden; margin-bottom: 0.5rem; }
+  .pv-fill { height: 100%; border-radius: 8px; display: flex; align-items: center; padding-left: 0.75rem; font-size: 0.72rem; font-weight: 600; color: var(--bg); }
+  .pv-label { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-dim); }
+
+  footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; color: var(--text-dim); font-size: 0.8rem; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <h1>Parameter Golf Knowledge Base</h1>
+  <nav>
+    <a href="index.html">Battle Plan</a>
+    <a href="#fundamentals">Fundamentals</a>
+    <a href="#timeline">PR Timeline</a>
+    <a href="#categories">By Category</a>
+    <a href="#insights">Key Insights</a>
+    <a href="references.html" style="color:var(--orange)">Reading List</a>
+  </nav>
+</div>
+
+<div class="hero-sm">
+  <h2>Learning from Every<br>Record-Breaking PR</h2>
+  <p>A beginner-friendly guide to every technique that pushed the leaderboard forward. Each concept is explained with analogies, diagrams, and "why it works" reasoning.</p>
+</div>
+
+<!-- ==================== FUNDAMENTALS ==================== -->
+<section id="fundamentals">
+  <div class="section-label">Start Here</div>
+  <h2>Understanding the Fundamentals</h2>
+  <p class="section-desc">Before diving into the PRs, let's understand the three battlegrounds where every improvement happens.</p>
+
+  <h3>The Three Battlegrounds</h3>
+  <p style="color:var(--text-dim);margin-bottom:1.5rem">Every technique in this competition falls into one of three categories. Think of them as three separate "knobs" you can turn to get a better score:</p>
+
+  <div class="cat-summary">
+    <div class="cat-item" style="border-color: var(--blue)">
+      <h4 style="color:var(--blue)">1. Model Architecture</h4>
+      <p>Make the model smarter by changing its structure &mdash; more layers, wider MLPs, better attention mechanisms. Like upgrading from a bicycle to a car.</p>
+      <p class="cat-bpb">Biggest single gain: -0.019 bpb (longer sequences)</p>
+    </div>
+    <div class="cat-item" style="border-color: var(--purple)">
+      <h4 style="color:var(--purple)">2. Quantization & Compression</h4>
+      <p>Fit more model into 16MB by storing weights more efficiently. Like packing a suitcase better &mdash; same clothes, smaller bag, so you can bring more stuff.</p>
+      <p class="cat-bpb">Biggest single gain: enables 11 layers (saves ~3MB)</p>
+    </div>
+    <div class="cat-item" style="border-color: var(--orange)">
+      <h4 style="color:var(--orange)">3. Evaluation Strategy</h4>
+      <p>Change HOW you measure the model's predictions. Like re-grading an exam with better rubrics &mdash; the student didn't change, but the score reflects their true ability.</p>
+      <p class="cat-bpb">Biggest single gain: -0.032 bpb (sliding window)</p>
+    </div>
+  </div>
+
+  <h3>How the Score (BPB) Actually Works</h3>
+  <div class="diagram">
+The model reads text one token at a time and predicts what comes next.
+
+  Input:  "The cat sat on the ___"
+  Model:  "mat" = <span class="hl">85%</span>, "floor" = 10%, "dog" = 3%, ...
+
+  Score = -log2(<span class="hl">0.85</span>) = <span class="hl">0.23 bits</span>   &larr; confident guess, low score (good!)
+
+  Input:  "The quantum ___"
+  Model:  "field" = <span class="hl2">10%</span>, "state" = 8%, "the" = 5%, ...
+
+  Score = -log2(<span class="hl2">0.10</span>) = <span class="hl2">3.32 bits</span>   &larr; uncertain guess, high score (bad!)
+
+  BPB = average score across ALL tokens in the validation set
+  <span class="dim">Lower BPB = better predictions = smarter model</span>
+  </div>
+
+  <h3>The 16MB Budget Visualized</h3>
+  <p style="color:var(--text-dim);margin-bottom:1rem">Here's how the 16MB artifact budget gets spent in the current SOTA:</p>
+  <div class="progress-visual">
+    <div class="pv-bar">
+      <div class="pv-fill" style="width:45%;background:var(--blue)">Attention weights (int6) ~7MB</div>
+    </div>
+    <div class="pv-bar">
+      <div class="pv-fill" style="width:44%;background:var(--purple)">MLP weights (int6) ~7MB</div>
+    </div>
+    <div class="pv-bar">
+      <div class="pv-fill" style="width:6%;background:var(--green)">Embeddings (fp16) ~0.9MB</div>
+    </div>
+    <div class="pv-bar">
+      <div class="pv-fill" style="width:4%;background:var(--orange)">Code + control tensors ~0.7MB</div>
+    </div>
+    <div class="pv-label"><span>0 MB</span><span>16 MB limit</span></div>
+  </div>
+  <p style="color:var(--text-dim);font-size:0.85rem">Every technique that saves bytes (better quantization, better compression) means we can use those bytes for a bigger, smarter model.</p>
+</section>
+
+<!-- ==================== PR TIMELINE ==================== -->
+<section id="timeline">
+  <div class="section-label">The Journey</div>
+  <h2>Every Record-Breaking PR, Explained</h2>
+  <p class="section-desc">From baseline (1.2244) to SOTA (1.1194) in 14 steps. Each PR is explained in detail with analogies for beginners.</p>
+
+  <!-- BASELINE -->
+  <div class="concept">
+    <div class="concept-header">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="concept-num blue">0</span>
+        <div>
+          <div class="concept-title">The Starting Point: Naive Baseline</div>
+          <div class="concept-date">March 17 &middot; The reference everyone builds on</div>
+        </div>
+      </div>
+      <div class="concept-score">
+        <div class="concept-bpb">1.2244</div>
+      </div>
+    </div>
+    <div class="explain">
+      <p>This is the default model everyone starts with. Think of it as the "Toyota Corolla" &mdash; reliable, simple, nothing fancy.</p>
+    </div>
+    <div class="diagram">
+<span class="hl3">Architecture:</span>  9 transformer layers, 512 dimensions wide
+<span class="hl3">Attention:</span>    8 heads, 4 key-value heads (GQA)
+<span class="hl3">MLP:</span>          2x expansion (hidden=1024), relu&sup2; activation
+<span class="hl3">Vocab:</span>        1024 tokens (SentencePiece BPE)
+<span class="hl3">Training:</span>     524K tokens/step, seq_len=1024, 13,780 steps in 600s
+<span class="hl3">Quantization:</span> int8 per-row + zlib compression
+<span class="hl3">Artifact:</span>     15.86 MB (fits in 16MB)
+    </div>
+  </div>
+
+  <!-- PR #1 -->
+  <div class="concept">
+    <div class="concept-header">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="concept-num purple">1</span>
+        <div>
+          <div class="concept-title">Don't Quantize the Embedding!</div>
+          <div class="concept-date">March 18 &middot; <span class="tag quant">Quantization</span> First size optimization</div>
+        </div>
+      </div>
+      <div class="concept-score">
+        <div class="concept-bpb">1.2197</div>
+        <span class="concept-delta">-0.0047</span>
+      </div>
+    </div>
+    <div class="explain">
+      <p><strong>The problem:</strong> In the baseline, ALL weights get compressed to int8 (256 possible values per number). But the <strong>embedding table</strong> is special &mdash; it's used TWICE: once to convert words into numbers (input), and again to convert the model's output back into word predictions (output).</p>
+      <p><strong>The fix:</strong> Keep the embedding in FP16 (65,536 possible values) instead of int8. This is 256x more precise for the most important weights in the model.</p>
+    </div>
+    <div class="analogy">
+      <div class="analogy-label">Analogy: The Translation Dictionary</div>
+      <p>Imagine you're translating between English and French. Your dictionary is used at the START (look up English words) and at the END (output French words). If you blur this dictionary to save space, you make mistakes in BOTH directions. Better to keep the dictionary crystal clear and compress something less critical instead.</p>
+    </div>
+    <div class="why-box">
+      <div class="why-label">Why it works technically</div>
+      <p>Int8 quantization rounds each weight to one of 256 values. For a 512-dimensional embedding shared between input and output, these rounding errors compound: the input encoding is slightly wrong, AND the output decoding is slightly wrong. Keeping FP16 reduces this error by 256x. To compensate for the extra bytes, MLP hidden was shrunk from 1024 to 992.</p>
+    </div>
+    <div class="quote">"The embedding is by far the most sensitive tensor to quantize &mdash; it's pulling double duty as the output head, so every bit of precision matters."<span class="author">&mdash; PR #1 author</span></div>
+    <div class="result-box">
+      <div class="result-label">Impact</div>
+      <p>Quantization gap dropped from 0.007 bpb to 0.0005 bpb. This discovery became standard for ALL future submissions.</p>
+    </div>
+  </div>
+
+  <!-- PR #2 -->
+  <div class="concept">
+    <div class="concept-header">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="concept-num green">2</span>
+        <div>
+          <div class="concept-title">Longer Sequences = Smarter Model</div>
+          <div class="concept-date">March 18 &middot; <span class="tag arch">Architecture</span> Doubled context window</div>
+        </div>
+      </div>
+      <div class="concept-score">
+        <div class="concept-bpb">1.2058</div>
+        <span class="concept-delta">-0.0186</span>
+      </div>
+    </div>
+    <div class="explain">
+      <p><strong>The change:</strong> Doubled the training sequence length from 1024 to <strong>2048 tokens</strong>. This means during training, the model sees twice as much context when predicting each word.</p>
+      <p><strong>The trade-off:</strong> Longer sequences = slower per step (51.9ms vs 43.5ms). So we get fewer total training steps (11,564 vs 13,780). But each step teaches the model more.</p>
+    </div>
+    <div class="analogy">
+      <div class="analogy-label">Analogy: Reading a Book</div>
+      <p>Imagine predicting the next word in a story. With 1024 tokens of context, you can see about half a page. With 2048, you see a full page. Seeing the full page makes your predictions much better because you understand the full scene &mdash; even if you read fewer pages total during study time.</p>
+    </div>
+    <div class="result-box">
+      <div class="result-label">Impact</div>
+      <p><strong>-0.0186 bpb</strong> &mdash; one of the largest single improvements. Proved that quality-per-step matters more than total step count.</p>
+    </div>
+  </div>
+
+  <!-- PR #3 -->
+  <div class="concept">
+    <div class="concept-header">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="concept-num orange">3</span>
+        <div>
+          <div class="concept-title">Sliding Window: A Smarter Test</div>
+          <div class="concept-date">March 19 &middot; <span class="tag eval">Evaluation</span> Zero training changes, huge score gain</div>
+        </div>
+      </div>
+      <div class="concept-score">
+        <div class="concept-bpb">1.1925</div>
+        <span class="concept-delta">-0.0319 (free!)</span>
+      </div>
+    </div>
+    <div class="explain">
+      <p><strong>The breakthrough:</strong> This PR changed NOTHING about the model or training. It only changed how the model is <em>tested</em>. And yet it improved the score by 0.032 &mdash; the single largest improvement of any technique!</p>
+    </div>
+    <div class="diagram">
+<span class="hl3">OLD way (baseline):</span> Chop text into non-overlapping blocks of 1024 tokens
+
+  Block 1: [token 0 ... token 1023]     &larr; token 0 has <span class="hl2">ZERO context</span>
+  Block 2: [token 1024 ... token 2047]   &larr; token 1024 has <span class="hl2">ZERO context</span>
+  Average context per token: ~512 tokens
+
+<span class="hl3">NEW way (sliding window, stride=64):</span> Overlapping windows, only score the end
+
+  Window 1: [token 0 ......... token 1023]  &rarr; score tokens 960-1023 (<span class="hl">960+ context</span>)
+  Window 2: [token 64 ........ token 1087]  &rarr; score tokens 1024-1087 (<span class="hl">960+ context</span>)
+  Window 3: [token 128 ....... token 1151]  &rarr; score tokens 1088-1151 (<span class="hl">960+ context</span>)
+  Every token scored with near-maximum context!
+    </div>
+    <div class="analogy">
+      <div class="analogy-label">Analogy: Taking an Exam</div>
+      <p><strong>Old way:</strong> You take the exam in chunks. For each chunk, question #1 has no study notes, question #2 has a tiny note, ... question #1024 has a full study guide. Your average grade suffers because of the first few questions with no context.</p>
+      <p><strong>New way:</strong> You take the exam with a sliding window. Every question gets a full study guide (960+ pages of context). You score better because you always have maximum context &mdash; even though you're the same student.</p>
+    </div>
+    <div class="why-box">
+      <div class="why-label">Why it works technically</div>
+      <p>Language models predict better with more context. The baseline evaluation artificially handicaps the model by testing tokens with 0-1023 tokens of context (average ~512). Sliding window ensures every token is tested with 960+ context, revealing the model's TRUE ability. The model didn't get smarter &mdash; we just measured it more fairly.</p>
+    </div>
+    <div class="warning-box">
+      <div class="warning-label">Key Lesson</div>
+      <p>How you measure is as important as how you train. This single technique gives more improvement (-0.032) than most architectural changes combined.</p>
+    </div>
+  </div>
+
+  <!-- PR #4 -->
+  <div class="concept">
+    <div class="concept-header">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="concept-num orange">4</span>
+        <div>
+          <div class="concept-title">Test-Time Training: The Model Studies During the Exam</div>
+          <div class="concept-date">March 19 &middot; Sam Acquaviva &middot; <span class="tag eval">Evaluation</span></div>
+        </div>
+      </div>
+      <div class="concept-score">
+        <div class="concept-bpb">1.1928</div>
+        <span class="concept-delta">-0.0316</span>
+      </div>
+    </div>
+    <div class="explain">
+      <p><strong>The idea:</strong> After scoring each section of the test, let the model <em>learn</em> from what it just saw. Then it's better prepared for the next section. This is called <strong>Test-Time Training (TTT)</strong>.</p>
+      <p><strong>How it works legally:</strong> The model FIRST takes the test on a section (score is recorded). THEN it studies that section. When it moves to the next section, it's a slightly smarter model. The scores from the already-graded sections don't change.</p>
+    </div>
+    <div class="analogy">
+      <div class="analogy-label">Analogy: Open-Book Exam with a Twist</div>
+      <p>Imagine a 10-chapter exam. You answer Chapter 1 questions (graded immediately). Then you get to READ Chapter 1 and study it. Now you answer Chapter 2 questions (graded). Then study Chapter 2. By Chapter 10, you've learned a lot from the earlier chapters. Your Chapter 1 grade doesn't change &mdash; that's already locked in &mdash; but your later chapters benefit from what you learned.</p>
+    </div>
+    <div class="abl">
+      <table>
+        <thead><tr><th>What changed</th><th>BPB</th><th>Improvement</th></tr></thead>
+        <tbody>
+          <tr><td>Baseline (no special eval)</td><td>1.2278</td><td>&mdash;</td></tr>
+          <tr><td>+ Evaluate each document separately</td><td>1.2168</td><td class="good">-0.0110</td></tr>
+          <tr><td>+ Overlapping chunks (like sliding window)</td><td>1.1941</td><td class="good">-0.0337</td></tr>
+          <tr><td>+ LoRA Test-Time Training</td><td>1.1910</td><td class="good">-0.0368</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warning-box">
+      <div class="warning-label">Honest admission from the author</div>
+      <p>"The majority of this improvement doesn't come from TTT itself, but from 1) Only conditioning on the current document 2) Doing strided evaluations." TTT itself only adds ~0.003 bpb. Most gain comes from evaluation methodology (same as PR #3).</p>
+    </div>
+  </div>
+
+  <!-- PR #5 -->
+  <div class="concept">
+    <div class="concept-header">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="concept-num blue">5</span>
+        <div>
+          <div class="concept-title">More Layers + Muon Weight Decay</div>
+          <div class="concept-date">March 19 &middot; <span class="tag arch">Architecture</span> <span class="tag train">Training</span> First technique stack</div>
+        </div>
+      </div>
+      <div class="concept-score">
+        <div class="concept-bpb">1.1748</div>
+        <span class="concept-delta">-0.0177</span>
+      </div>
+    </div>
+    <div class="explain">
+      <p><strong>The change:</strong> Combined 6 proven techniques together for the first time: sliding window + FP16 embed + <strong>10 layers</strong> (up from 9) + <strong>Muon weight decay</strong> + orthogonal initialization + phase-transition residual mixing.</p>
+      <p><strong>Why 10 layers matter:</strong> More layers = more "thinking steps" for the model. Like upgrading from a 3-step recipe to a 4-step recipe &mdash; you can make more complex dishes.</p>
+    </div>
+    <div class="why-box">
+      <div class="why-label">What is Weight Decay, and why does it help?</div>
+      <p><strong>Weight decay</strong> is a penalty that keeps the model's weights small. Without it, weights can grow very large during training, which causes two problems:</p>
+      <p>1. <strong>Overfitting:</strong> Large weights memorize training data instead of learning general patterns</p>
+      <p>2. <strong>Bad quantization:</strong> When you compress large numbers to int6 (64 possible values), the rounding error is proportionally larger. Small, tight weight distributions compress much better.</p>
+      <p>Think of it like packing a suitcase: it's easier to fit neatly folded clothes (small weights) than bulky, unfolded items (large weights).</p>
+    </div>
+    <div class="result-box">
+      <div class="result-label">Key takeaway</div>
+      <p>This is the first submission to <strong>stack multiple techniques</strong>. Each technique on its own might give 0.005-0.015 bpb, but combined they give -0.050 bpb over baseline. Techniques are often <em>synergistic</em> &mdash; they help each other.</p>
+    </div>
+  </div>
+
+  <!-- PR #6 -->
+  <div class="concept">
+    <div class="concept-header">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="concept-num purple">6</span>
+        <div>
+          <div class="concept-title">Int6 Quantization: Cramming a Bigger Model into 16MB</div>
+          <div class="concept-date">March 19 &middot; <span class="tag quant">Quantization</span> <span class="tag arch">Architecture</span> The compression breakthrough</div>
+        </div>
+      </div>
+      <div class="concept-score">
+        <div class="concept-bpb">1.1630</div>
+        <span class="concept-delta">-0.0118</span>
+      </div>
+    </div>
+    <div class="explain">
+      <p><strong>The problem:</strong> A 3x MLP (hidden=1536) is much smarter than 2x MLP (hidden=1024), but it has way more weights. With int8 quantization, it won't fit in 16MB.</p>
+      <p><strong>The solution:</strong> Compress block weights to <strong>int6</strong> (64 possible values) instead of int8 (256 values). This saves enough bytes to upgrade the MLP from 2x to 3x.</p>
+      <p><strong>The trick (STE QAT):</strong> If you just compress to int6 after training, the model loses accuracy. Instead, during training, <em>pretend</em> the weights are already compressed (add fake quantization noise). The model learns to be robust to this noise. When you actually compress later, the model barely notices.</p>
+    </div>
+    <div class="diagram">
+<span class="hl3">Without QAT (naive int6):</span>
+  Train with precise weights &rarr; Compress to int6 &rarr; <span class="hl2">Model confused by rounding errors</span>
+  Quantization penalty: <span class="hl2">+0.048 bpb</span> (terrible!)
+
+<span class="hl3">With STE QAT (smart int6):</span>
+  Train with <span class="hl">fake int6 noise injected</span> &rarr; Model adapts &rarr; Compress to int6 &rarr; <span class="hl">Model handles it fine</span>
+  Quantization penalty: <span class="hl">+0.0015 bpb</span> (32x better!)
+    </div>
+    <div class="analogy">
+      <div class="analogy-label">Analogy: Practicing in Bad Conditions</div>
+      <p>It's like a pilot who trains in a flight simulator with turbulence and equipment malfunctions. When they face real bad weather, they're prepared. A pilot who only trained in perfect conditions would struggle. STE QAT adds "turbulence" (quantization noise) during training so the model is prepared for the real compression later.</p>
+    </div>
+    <div class="result-box">
+      <div class="result-label">Impact</div>
+      <p>Int6 with STE QAT saves ~3MB compared to int8+zlib. Those 3MB funded upgrading from 2x MLP to <strong>3x MLP</strong> &mdash; the single largest capacity improvement.</p>
+    </div>
+  </div>
+
+  <!-- PR #7 -->
+  <div class="concept">
+    <div class="concept-header">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="concept-num blue">7</span>
+        <div>
+          <div class="concept-title">SmearGate: Teaching the Model About Word Pairs</div>
+          <div class="concept-date">March 19 &middot; <span class="tag arch">Architecture</span> Cheap bigram context</div>
+        </div>
+      </div>
+      <div class="concept-score">
+        <div class="concept-bpb">1.1556</div>
+        <span class="concept-delta">-0.0074</span>
+      </div>
+    </div>
+    <div class="explain">
+      <p><strong>The insight:</strong> Many word predictions depend heavily on the PREVIOUS word. "New ___" could be "York", "year", "car". But the standard transformer has to discover these patterns through expensive self-attention layers. What if we gave the model this hint for free?</p>
+      <p><strong>SmearGate:</strong> A tiny gate (~512 parameters) that blends each token's embedding with the previous token's embedding. The model learns per-dimension how much previous-token information to mix in.</p>
+      <p><strong>BigramHash:</strong> A hash table mapping pairs of consecutive tokens to learned embeddings. "New" + "York" maps to a specific embedding that helps the model recognize this common pair.</p>
+    </div>
+    <div class="diagram">
+<span class="hl3">Without SmearGate:</span>
+  Token "York" embedding = just "York"
+  Model must use attention to discover "New" came before it
+
+<span class="hl3">With SmearGate:</span>
+  Token "York" embedding = <span class="hl">0.95 * "York" + 0.05 * "New"</span>
+  Model already knows its neighbor before attention even starts!
+
+<span class="hl3">With BigramHash:</span>
+  hash("New", "York") &rarr; <span class="hl">learned embedding #4217</span>
+  Added to the token representation &mdash; captures the specific pair
+    </div>
+    <div class="why-box">
+      <div class="why-label">Why it works technically</div>
+      <p><strong>SmearGate</strong> provides bigram (two-word) context at the embedding layer &mdash; before the transformer blocks even start. This is essentially free (no extra attention computation). The gate is initialized near 1.0 (mostly keep current token), and the model learns per-dimension how much to blend.</p>
+      <p><strong>Orthogonal initialization</strong> was also introduced here: all weight matrices start with singular values = 1, ensuring gradients flow uniformly through the network from step 1. With only ~12,000 training steps available, fast convergence from good initialization matters a lot.</p>
+    </div>
+  </div>
+
+  <!-- PR #8 -->
+  <div class="concept">
+    <div class="concept-header">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="concept-num purple">8</span>
+        <div>
+          <div class="concept-title">11 Layers + zstd: The Compression Frontier</div>
+          <div class="concept-date">March 19 &middot; <span class="tag arch">Architecture</span> <span class="tag quant">Quantization</span></div>
+        </div>
+      </div>
+      <div class="concept-score">
+        <div class="concept-bpb">1.1502</div>
+        <span class="concept-delta">-0.0054</span>
+      </div>
+    </div>
+    <div class="explain">
+      <p><strong>The problem:</strong> 10 layers with 3x MLP already barely fits in 16MB with int6+zlib. Can we squeeze in an 11th layer?</p>
+      <p><strong>The solution:</strong> Switch from <strong>zlib</strong> to <strong>zstd level 22</strong> for compression. zstd at max level saves ~1.5MB over zlib on int6 data. That's exactly enough for one more transformer layer.</p>
+      <p><strong>Also:</strong> Increased weight decay to 0.04 (from 0.01-0.02). Higher decay = tighter weight distributions = better compression AND better quantization. It's a double win.</p>
+    </div>
+    <div class="analogy">
+      <div class="analogy-label">Analogy: A Better Zip Format</div>
+      <p>Imagine your suitcase (16MB) is full. You switch from a regular vacuum bag (zlib) to a premium vacuum bag (zstd-22) that compresses 10% better. Now you have room for one more outfit (11th transformer layer). And you also learned to fold clothes tighter (weight decay 0.04), which saves even more space.</p>
+    </div>
+    <div class="result-box">
+      <div class="result-label">Impact</div>
+      <p>11 layers with 3x MLP and 26.5M params, all fitting in ~15.4MB. Statistical significance: t=313.20, p&lt;&lt;0.001 across 3 seeds.</p>
+    </div>
+  </div>
+
+  <!-- PR #9 -->
+  <div class="concept">
+    <div class="concept-header">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="concept-num purple">9</span>
+        <div>
+          <div class="concept-title">Int5 for MLP: Not All Weights Need the Same Precision</div>
+          <div class="concept-date">March 20 &middot; <span class="tag quant">Quantization</span> Mixed precision insight</div>
+        </div>
+      </div>
+      <div class="concept-score">
+        <div class="concept-bpb">1.1428</div>
+        <span class="concept-delta">-0.0074</span>
+      </div>
+    </div>
+    <div class="explain">
+      <p><strong>The insight:</strong> MLP weights and attention weights do different jobs. MLP processes internal features (less sensitive to rounding). Attention manages token-to-token communication (more sensitive). So why use the same precision for both?</p>
+      <p><strong>The change:</strong> Use <strong>int5</strong> (32 values) for MLP weights and <strong>int6</strong> (64 values) for attention weights. Int5 compresses 1.88x with zstd (vs 1.51x for int6). This saves ~1.86MB &mdash; enough to add a 10th layer.</p>
+    </div>
+    <div class="abl">
+      <table>
+        <thead><tr><th>Change</th><th>BPB</th><th>Delta</th></tr></thead>
+        <tbody>
+          <tr><td>9L int6 base</td><td>1.1485</td><td>&mdash;</td></tr>
+          <tr><td>+ int5 MLP + 10th layer</td><td>1.1453</td><td class="good">-0.003</td></tr>
+          <tr><td>+ SWA start_frac=0.4</td><td>1.1446</td><td class="good">-0.0006</td></tr>
+          <tr><td>+ BigramHash 8192 buckets</td><td>1.1434</td><td class="good">-0.0012</td></tr>
+          <tr><td>+ BigramHash 10240 buckets</td><td>1.1426</td><td class="good">-0.0008</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="why-box">
+      <div class="why-label">Why BigramHash bucket count matters</div>
+      <p>BigramHash maps word pairs like ("the", "cat") to a bucket via a hash function. With only 4096 buckets, different word pairs can collide into the same bucket. Increasing to 10240 buckets reduces these collisions, giving the model cleaner bigram signals. The ablation shows going from 8192 to 10240 alone gives -0.0008 bpb.</p>
+    </div>
+  </div>
+
+  <!-- PR #10 -->
+  <div class="concept">
+    <div class="concept-header">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="concept-num blue">10</span>
+        <div>
+          <div class="concept-title">XSA: Stop Paying Attention to Yourself</div>
+          <div class="concept-date">March 20 &middot; @unnir &middot; <span class="tag arch">Architecture</span> A new attention mechanism</div>
+        </div>
+      </div>
+      <div class="concept-score">
+        <div class="concept-bpb">1.1307</div>
+        <span class="concept-delta">-0.0121</span>
+      </div>
+    </div>
+    <div class="explain">
+      <p><strong>The problem:</strong> In standard self-attention, each token can attend to itself. But this is wasteful &mdash; the token already knows its own value! The attention head is wasting capacity by saying "I am what I am" instead of learning from other tokens.</p>
+      <p><strong>The fix (XSA = eXclusive Self-Attention):</strong> After computing normal attention, mathematically subtract the component that came from the token attending to itself. This forces the attention to capture ONLY information from other tokens.</p>
+    </div>
+    <div class="diagram">
+<span class="hl3">Standard Attention Output for token "cat":</span>
+  attention("cat") = <span class="hl2">0.3 * self("cat")</span> + 0.2 * "the" + 0.15 * "sat" + ...
+                      <span class="hl2">^^ this is redundant!</span>
+
+<span class="hl3">XSA Output:</span>
+  xsa("cat") = attention("cat") - <span class="hl2">self-projection</span>
+             = <span class="hl">0.2 * "the" + 0.15 * "sat" + ...</span>  (only info from OTHER tokens)
+    </div>
+    <div class="why-box">
+      <div class="why-label">Two key implementation details</div>
+      <p><strong>1. Only applied to last 3-4 layers:</strong> Research shows self-attention bias (how much tokens attend to themselves) increases with depth. Early layers have low self-bias, so XSA there has little effect. Deep layers have high self-bias, so XSA matters most there.</p>
+      <p><strong>2. GQA-aware reshape:</strong> The naive implementation would double memory usage per layer (via repeat_interleave). The efficient version uses a free reshape + broadcasting trick that adds only ~2ms/step overhead. This made XSA practical.</p>
+    </div>
+  </div>
+
+  <!-- PR #11 -->
+  <div class="concept">
+    <div class="concept-header">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="concept-num green">11</span>
+        <div>
+          <div class="concept-title">EMA: Smoother Weight Averaging</div>
+          <div class="concept-date">March 20 &middot; @jfprincz &middot; <span class="tag train">Training</span> Continuous averaging</div>
+        </div>
+      </div>
+      <div class="concept-score">
+        <div class="concept-bpb">1.1271</div>
+        <span class="concept-delta">-0.0036</span>
+      </div>
+    </div>
+    <div class="explain">
+      <p><strong>The old way (SWA):</strong> Save the model weights every 50-120 steps during the final phase of training, then average all saved checkpoints at the end. Like taking 10 photos and picking the average.</p>
+      <p><strong>The new way (EMA):</strong> Maintain a <em>running average</em> of weights that updates EVERY step: <code>ema = 0.997 * ema + 0.003 * current_weights</code>. Like a smooth video instead of discrete photos.</p>
+    </div>
+    <div class="analogy">
+      <div class="analogy-label">Analogy: Stock Price Average</div>
+      <p><strong>SWA:</strong> Check the stock price every Monday, average all Mondays at the end. You might miss important moves on other days.</p>
+      <p><strong>EMA:</strong> Maintain a running average that updates with every price change, weighted toward recent values. Smoother, more representative of the true trend.</p>
+    </div>
+    <div class="result-box">
+      <div class="result-label">Impact</div>
+      <p>EMA provides smoother weight trajectories that generalize better and compress better. Also extended XSA from 3 to 4 layers. Combined: -0.0036 bpb.</p>
+    </div>
+  </div>
+
+  <!-- PR #12 -->
+  <div class="concept">
+    <div class="concept-header">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="concept-num blue">12</span>
+        <div>
+          <div class="concept-title">Partial RoPE: Less Positional Encoding = Better</div>
+          <div class="concept-date">March 21 &middot; @jfprincz &middot; <span class="tag arch">Architecture</span> Counterintuitive improvement</div>
+        </div>
+      </div>
+      <div class="concept-score">
+        <div class="concept-bpb">1.1248</div>
+        <span class="concept-delta">-0.0023</span>
+      </div>
+    </div>
+    <div class="explain">
+      <p><strong>The surprising finding:</strong> The baseline uses RoPE (Rotary Position Embeddings) on ALL 64 dimensions of each attention head. This PR only applies RoPE to <strong>16 of 64 dimensions</strong> (25%). The other 48 dimensions attend WITHOUT any position information. And this works BETTER.</p>
+    </div>
+    <div class="analogy">
+      <div class="analogy-label">Analogy: Two Types of Knowledge</div>
+      <p>When reading a sentence, you need two types of understanding:</p>
+      <p><strong>Position-dependent:</strong> "The cat sat" &mdash; word ORDER matters ("sat the cat" means something different)</p>
+      <p><strong>Position-independent:</strong> "cat" and "kitten" are similar regardless of WHERE they appear in a sentence</p>
+      <p>With full RoPE, ALL attention dimensions must track position. With partial RoPE, 16 dims track position and 48 dims are free to learn position-independent patterns (semantics, categories, syntax). For a small model with limited capacity, this division of labor is more efficient.</p>
+    </div>
+    <div class="explain">
+      <p><strong>LN Scale</strong> was also added: multiply each layer's normalization output by 1/&radic;(layer+1). This dampens deeper layers that tend to produce larger magnitudes, improving training stability. Zero new parameters.</p>
+    </div>
+  </div>
+
+  <!-- PR #13 -->
+  <div class="concept">
+    <div class="concept-header">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="concept-num purple">13</span>
+        <div>
+          <div class="concept-title">GPTQ-lite: Smarter Compression, Zero Training Cost</div>
+          <div class="concept-date">March 22 &middot; @signalrush &middot; <span class="tag quant">Quantization</span></div>
+        </div>
+      </div>
+      <div class="concept-score">
+        <div class="concept-bpb">1.1233</div>
+        <span class="concept-delta">-0.0015</span>
+      </div>
+    </div>
+    <div class="explain">
+      <p><strong>The problem:</strong> When compressing weights to int6, you need to decide how to "clip" outlier values. The baseline uses the row maximum. But what if some rows have a few extreme outliers that mess up the scale for all other values?</p>
+      <p><strong>The fix:</strong> For each row in each weight matrix, try 5 different clipping thresholds (99.9%, 99.95%, 99.99%, 99.999%, 100%) and pick the one that produces the least reconstruction error. This is done AFTER training, so it costs zero training time.</p>
+    </div>
+    <div class="analogy">
+      <div class="analogy-label">Analogy: Choosing a Ruler Scale</div>
+      <p>Imagine measuring a row of objects with a ruler. If one object is 10x bigger than the rest, your ruler scale must accommodate it, making measurements of the small objects very imprecise. GPTQ-lite says: try 5 different rulers and pick the one that measures all objects most accurately overall. Sometimes it's better to slightly clip the biggest object than to lose precision on everything else.</p>
+    </div>
+    <div class="abl">
+      <table>
+        <thead><tr><th>Change</th><th>Impact</th></tr></thead>
+        <tbody>
+          <tr><td>GPTQ-lite (5 clip percentiles per row)</td><td class="good">-0.0006 bpb</td></tr>
+          <tr><td>EMA (decay=0.997, every step)</td><td class="good">-0.0006 bpb</td></tr>
+          <tr><td>Warmdown 3000 &rarr; 3500 iters</td><td class="good">-0.0002 bpb</td></tr>
+          <tr><td>Late QAT threshold 0.1 &rarr; 0.15</td><td class="good">-0.0001 bpb</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PR #14: SOTA -->
+  <div class="concept" style="border-color: var(--green); border-width: 2px">
+    <div class="concept-header">
+      <div style="display:flex;align-items:center;gap:0.75rem">
+        <span class="concept-num green">14</span>
+        <div>
+          <div class="concept-title">SOTA: LeakyReLU&sup2; + Legal TTT + Parallel Muon</div>
+          <div class="concept-date">March 23 &middot; @abaybektursun &middot; <span class="tag arch">Architecture</span> <span class="tag eval">Evaluation</span> <span class="tag train">Training</span></div>
+        </div>
+      </div>
+      <div class="concept-score">
+        <div class="concept-bpb best">1.1194</div>
+        <span class="concept-delta">-0.0039</span>
+      </div>
+    </div>
+    <div class="explain">
+      <p>The current #1 combines three final improvements on top of all previous work:</p>
+    </div>
+
+    <h4 style="margin-top:1.5rem">14a. LeakyReLU(0.5)&sup2; &mdash; Saving Dead Neurons</h4>
+    <div class="explain">
+      <p><strong>The problem with relu&sup2;:</strong> The MLP uses <code>relu(x)&sup2;</code> as its activation function. relu(x) returns 0 for any negative input. If a neuron's input is always negative, it's <em>permanently dead</em> &mdash; it never activates, never learns, wastes space in the 16MB budget.</p>
+      <p><strong>The fix:</strong> Replace relu with <code>leaky_relu(x, slope=0.5)</code>. For negative inputs, instead of returning 0, it returns 0.5*x. The squaring still makes the output non-negative. But now neurons can recover from being "dead" &mdash; they still pass some signal even when inputs are negative.</p>
+    </div>
+    <div class="diagram">
+<span class="hl3">relu(x)&sup2;:</span>
+  x = -3  &rarr;  relu(-3) = <span class="hl2">0</span>     &rarr;  0&sup2; = <span class="hl2">0</span>   &larr; DEAD neuron, zero gradient, learns nothing
+  x = +2  &rarr;  relu(+2) = 2     &rarr;  2&sup2; = 4   &larr; works fine
+
+<span class="hl3">leaky_relu(x, 0.5)&sup2;:</span>
+  x = -3  &rarr;  leaky(-3) = <span class="hl">-1.5</span>  &rarr;  (-1.5)&sup2; = <span class="hl">2.25</span>  &larr; ALIVE! Still learns!
+  x = +2  &rarr;  leaky(+2) = 2     &rarr;  2&sup2; = 4        &larr; same as before
+    </div>
+    <div class="analogy">
+      <div class="analogy-label">Analogy: Team Members</div>
+      <p>Imagine a team of 1536 workers (MLP neurons). With relu&sup2;, any worker who gets a negative assignment goes home permanently &mdash; they'll never work again. Over time, you lose 10-20% of your workforce. With leaky_relu&sup2;, those workers stay and do reduced work. They're still available and can come back to full strength. In a tiny model where every neuron counts, keeping them all active matters a lot.</p>
+    </div>
+    <div class="result-box">
+      <div class="result-label">Impact</div>
+      <p><strong>-0.003 bpb from a one-line code change!</strong> This is the highest impact-per-line-of-code change in the entire competition.</p>
+    </div>
+
+    <h4 style="margin-top:2rem">14b. Legal Score-First TTT &mdash; The Full Implementation</h4>
+    <div class="explain">
+      <p>The earlier LoRA TTT (PR #4) was a proof of concept. This is the full, optimized version:</p>
+    </div>
+    <div class="diagram">
+Validation set: 60 million tokens split into <span class="hl3">1,893 chunks of 32K tokens</span>
+
+For each chunk:
+  <span class="hl">PHASE 1 - SCORE:</span>
+    torch.inference_mode()  &larr; hard guarantee: no learning happens
+    Sliding window eval on this chunk
+    Record all scores (these are FINAL, never change)
+
+  <span class="hl">PHASE 2 - TRAIN:</span>
+    SGD optimizer (lr=0.002, momentum=0.9)
+    3 epochs on the already-scored tokens
+    All model blocks can be updated (freeze=0)
+    Cosine LR decay: early chunks get full LR, late chunks get less
+
+  Move to next chunk with a slightly smarter model...
+
+<span class="hl3">Timing:</span> Training 600s + Standard eval 120s + TTT 410s = 530s total (&lt; 600s eval budget)
+    </div>
+
+    <h4 style="margin-top:2rem">14c. Parameter Banking &mdash; Speed Optimization</h4>
+    <div class="explain">
+      <p>Instead of 66 separate weight matrices (nn.Linear), pack them into 4 large 3D tensors. This enables batched matrix operations on the GPU, reducing step time from 85ms to 83.3ms. Over 600 seconds, that's ~25 extra training steps.</p>
+    </div>
+
+    <div class="abl">
+      <table>
+        <thead><tr><th>Change (seed 1337)</th><th>Pre-TTT bpb</th><th>Post-TTT bpb</th><th>Delta</th></tr></thead>
+        <tbody>
+          <tr><td>PR #414 base (relu&sup2;, BigramHash 2048)</td><td>1.1234</td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td>+ Parameter Banking (speed)</td><td>1.1234</td><td>&mdash;</td><td>&plusmn;0.0000</td></tr>
+          <tr><td>+ Legal TTT (3ep, freeze=2)</td><td>&mdash;</td><td>1.1217</td><td class="good">-0.0017</td></tr>
+          <tr><td>+ TTT with freeze=0 (all blocks)</td><td>&mdash;</td><td>1.1213</td><td class="good">-0.0004</td></tr>
+          <tr><td>+ BigramHash 2048&rarr;3072</td><td>&mdash;</td><td>1.1204</td><td class="good">-0.0009</td></tr>
+          <tr><td>+ LeakyReLU(0.5)&sup2;</td><td>1.1213</td><td>1.1183</td><td class="good">-0.0021</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CATEGORIES ==================== -->
+<section id="categories">
+  <div class="section-label">Organized by Type</div>
+  <h2>All Techniques by Category</h2>
+  <p class="section-desc">A reference card of every proven technique, organized by what type of improvement it provides.</p>
+
+  <div class="cat-summary">
+    <div class="cat-item" style="border-color:var(--orange)">
+      <h4 style="color:var(--orange)">Evaluation (how we measure)</h4>
+      <p><strong>Sliding Window</strong> stride=64: -0.032 bpb<br>
+      <strong>Document Isolation</strong>: -0.011 bpb<br>
+      <strong>Legal TTT</strong> (score then train): -0.003 bpb<br>
+      <strong>LoRA TTT</strong> (per-doc adapters): -0.003 bpb<br>
+      <strong>Temperature Scaling</strong>: ~-0.002 bpb</p>
+    </div>
+    <div class="cat-item" style="border-color:var(--blue)">
+      <h4 style="color:var(--blue)">Architecture (model design)</h4>
+      <p><strong>Seq len 2048</strong>: -0.019 bpb<br>
+      <strong>3x MLP</strong> (hidden=1536): ~-0.015 bpb<br>
+      <strong>11 layers</strong>: ~-0.01 bpb<br>
+      <strong>XSA last 4 layers</strong>: -0.005 bpb<br>
+      <strong>LeakyReLU(0.5)&sup2;</strong>: -0.003 bpb<br>
+      <strong>Partial RoPE</strong> 16/64: -0.002 bpb<br>
+      <strong>SmearGate</strong>: ~-0.002 bpb<br>
+      <strong>BigramHash</strong>: ~-0.002 bpb<br>
+      <strong>LN Scale</strong> 1/&radic;(L+1): -0.001 bpb</p>
+    </div>
+    <div class="cat-item" style="border-color:var(--purple)">
+      <h4 style="color:var(--purple)">Quantization (fitting in 16MB)</h4>
+      <p><strong>FP16 Embedding</strong>: critical (use always)<br>
+      <strong>Int6 STE QAT</strong>: enables 11L + 3x MLP<br>
+      <strong>zstd-22</strong>: saves ~1.5MB vs zlib<br>
+      <strong>Int5 MLP</strong>: saves ~1.86MB more<br>
+      <strong>GPTQ-lite clip</strong>: -0.0006 bpb<br>
+      <strong>Late QAT</strong>: -0.0001 bpb</p>
+    </div>
+    <div class="cat-item" style="border-color:var(--green)">
+      <h4 style="color:var(--green)">Training (how we learn)</h4>
+      <p><strong>Muon WD=0.04</strong>: significant<br>
+      <strong>EMA</strong> decay=0.997: -0.0006 bpb<br>
+      <strong>SWA</strong> every 50 steps: -0.0006 bpb<br>
+      <strong>Warmdown 3500</strong>: -0.001 bpb<br>
+      <strong>OrthoInit</strong>: faster convergence<br>
+      <strong>Momentum warmup</strong> 0.92&rarr;0.99: stability<br>
+      <strong>Grad clip 0.3</strong>: stability</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== KEY INSIGHTS ==================== -->
+<section id="insights">
+  <div class="section-label">Wisdom</div>
+  <h2>8 Key Lessons from the Competition</h2>
+  <p class="section-desc">The most important cross-cutting insights from studying all submissions.</p>
+
+  <div class="concept">
+    <h4>1. Measurement Matters More Than You Think</h4>
+    <div class="explain">
+      <p>Sliding window eval gives <strong>-0.032 bpb with zero training changes</strong>. That's more than most architectural improvements. The LoRA TTT author admitted most of their gain came from evaluation methodology, not TTT. Lesson: before making the model smarter, make sure you're measuring its intelligence correctly.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h4>2. Quantization Enables Architecture</h4>
+    <div class="explain">
+      <p>The progression: int8 (baseline) &rarr; int6 QAT &rarr; int5 MLP &rarr; zstd-22. Each quantization advance unlocked a bigger model. Int6 QAT alone saved 3MB, enabling 3x MLP + 11 layers. <strong>The best model design is useless if it doesn't fit in 16MB.</strong> Every architectural advance was first enabled by a quantization advance.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h4>3. The Embedding is Sacred</h4>
+    <div class="explain">
+      <p>PR #1 discovered this, and every subsequent submission follows it: <strong>never quantize the tied embedding</strong>. It's used for both input AND output, so errors compound both ways. Keeping it in FP16 reduced quantization penalty from 0.007 to 0.0005 bpb.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h4>4. Weight Decay Has a Double Benefit</h4>
+    <div class="explain">
+      <p>WD=0.04 doesn't just prevent overfitting &mdash; it keeps weight magnitudes tight, which <strong>directly improves quantization quality</strong>. Tighter distributions fit into fewer int6 buckets with less error. It also improves compression ratio with zstd. Regularization and quantization are deeply connected.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h4>5. Small Changes Can Have Big Impact</h4>
+    <div class="explain">
+      <p>LeakyReLU(0.5)&sup2; = <strong>one line of code, -0.003 bpb</strong>. BigramHash bucket count 8192&rarr;10240 = <strong>one number change, -0.0008 bpb</strong>. In the fourth decimal place, these "small" changes are the difference between records. The competition rewards careful, methodical optimization.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h4>6. Techniques Stack Multiplicatively</h4>
+    <div class="explain">
+      <p>The SOTA (1.1194) combines <strong>15+ techniques</strong>. No single technique gets below 1.16. The magic is in the stack. Each technique addresses a different bottleneck, so they don't compete &mdash; they help each other. XSA helps attention, while 3x MLP helps the feedforward network, while int6 helps compression, while sliding window helps evaluation.</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h4>7. Self-Attention Wastes Capacity on Self-Reference</h4>
+    <div class="explain">
+      <p>XSA proved that standard attention spends significant capacity letting tokens attend to themselves (redundant &mdash; they already know their own value). Removing this self-reference in deep layers improves predictions by forcing the model to learn from context. This was validated by a published paper (arXiv:2603.09078).</p>
+    </div>
+  </div>
+
+  <div class="concept">
+    <h4>8. Position Encoding Can Be Reduced</h4>
+    <div class="explain">
+      <p>Partial RoPE (16/64 dims) outperforms full RoPE. Small models don't have enough capacity to make good use of positional encoding across all dimensions. Freeing 75% of attention dims for position-independent patterns (semantics, syntax) is more efficient. This is counterintuitive &mdash; less positional information = better predictions.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:3rem">Memorable Quotes</h3>
+  <div class="quote">"The embedding is by far the most sensitive tensor to quantize &mdash; it's pulling double duty as the output head, so every bit of precision matters."<span class="author">&mdash; PR #1 author</span></div>
+  <div class="quote">"The majority of this improvement doesn't come from TTT itself, but from 1) Only conditioning on the current document 2) Doing strided evaluations."<span class="author">&mdash; Sam Acquaviva, PR #4 (LoRA TTT)</span></div>
+  <div class="quote">"This is not a heavily optimized run: I just wanted to plant the TTT seed. It uses ~1/10th of the evaluation budget."<span class="author">&mdash; Sam Acquaviva, PR #4</span></div>
+  <div class="quote">"The zero state is worth more at convergence than the 60% parameter density advantage."<span class="author">&mdash; Ciprian-Florin Ifrim, comparing binary vs ternary quantization</span></div>
+</section>
+
+<footer>
+  <p>Parameter Golf Knowledge Base &middot; <a href="index.html">Back to Battle Plan</a> &middot; <a href="https://github.com/openai/parameter-golf">GitHub Repo</a></p>
+</footer>
+
+</body>
+</html>

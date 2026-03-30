@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parameter Golf - Reading List & References</title>
+<style>
+  :root {
+    --bg: #0a0a0f; --surface: #12121a; --surface2: #1a1a26; --border: #2a2a3a;
+    --text: #e0e0e8; --text-dim: #8888a0; --accent: #6c5ce7; --accent2: #a29bfe;
+    --green: #00b894; --green-dim: #00b89422; --orange: #fdcb6e; --orange-dim: #fdcb6e18;
+    --red: #e17055; --blue: #74b9ff; --blue-dim: #74b9ff18; --cyan: #81ecec;
+    --purple: #b388ff; --purple-dim: #b388ff18; --yellow: #ffeaa7;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+  a { color:var(--accent2); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-thumb { background:var(--border); border-radius:3px; }
+
+  .top-bar { background:rgba(18,18,26,0.9); border-bottom:1px solid var(--border); padding:0.8rem 2rem; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; backdrop-filter:blur(12px); }
+  .top-bar h1 { font-size:1rem; background:linear-gradient(135deg,#fff,var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .top-bar nav a { color:var(--text-dim); font-size:0.78rem; padding:0.4rem 0.8rem; border-radius:6px; margin-left:0.2rem; }
+  .top-bar nav a:hover { color:var(--text); background:var(--surface2); text-decoration:none; }
+
+  .hero { padding:5rem 2rem 3rem; text-align:center; max-width:800px; margin:0 auto; }
+  .hero h2 { font-size:2.5rem; font-weight:800; margin-bottom:1rem; background:linear-gradient(135deg,#fff 0%,var(--accent2) 60%,var(--cyan) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero p { color:var(--text-dim); font-size:1rem; }
+
+  section { max-width:960px; margin:0 auto; padding:3.5rem 2rem; }
+  section+section { border-top:1px solid var(--border); }
+  .section-label { font-size:0.68rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent2); margin-bottom:0.5rem; }
+  h2 { font-size:1.6rem; font-weight:700; margin-bottom:0.5rem; }
+  h3 { font-size:1.1rem; font-weight:600; margin:2rem 0 0.75rem; color:var(--text); }
+  .section-desc { color:var(--text-dim); margin-bottom:2rem; font-size:0.92rem; max-width:700px; }
+
+  /* Paper cards */
+  .paper { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.25rem 1.5rem; margin-bottom:0.75rem; transition:border-color 0.2s; }
+  .paper:hover { border-color:#3a3a5a; }
+  .paper-title { font-weight:600; font-size:0.95rem; margin-bottom:0.25rem; }
+  .paper-title a { color:var(--text); }
+  .paper-title a:hover { color:var(--accent2); }
+  .paper-meta { font-size:0.78rem; color:var(--text-dim); margin-bottom:0.4rem; }
+  .paper-desc { font-size:0.85rem; color:var(--text-dim); }
+  .paper-tag { display:inline-block; padding:0.08rem 0.4rem; border-radius:3px; font-size:0.65rem; font-weight:600; margin-right:0.2rem; vertical-align:middle; }
+  .paper-tag.must { background:var(--green-dim); color:var(--green); border:1px solid var(--green); }
+  .paper-tag.rec { background:var(--blue-dim); color:var(--blue); border:1px solid var(--blue); }
+  .paper-tag.opt { background:var(--purple-dim); color:var(--purple); border:1px solid var(--purple); }
+  .paper-project { font-size:0.72rem; color:var(--orange); margin-top:0.3rem; }
+
+  /* Resource cards */
+  .res-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1rem; }
+  .res-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.25rem; }
+  .res-card:hover { border-color:#3a3a5a; }
+  .res-card h4 { font-size:0.95rem; margin-bottom:0.4rem; }
+  .res-card h4 a { color:var(--text); }
+  .res-card p { font-size:0.82rem; color:var(--text-dim); }
+  .res-type { font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.4rem; }
+  .res-type.video { color:var(--red); }
+  .res-type.course { color:var(--blue); }
+  .res-type.book { color:var(--green); }
+  .res-type.blog { color:var(--orange); }
+
+  .legend { display:flex; gap:1.5rem; margin-bottom:2rem; flex-wrap:wrap; font-size:0.8rem; color:var(--text-dim); }
+  .legend span { display:inline-flex; align-items:center; gap:0.3rem; }
+
+  footer { border-top:1px solid var(--border); padding:2rem; text-align:center; color:var(--text-dim); font-size:0.8rem; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <h1>Reading List & References</h1>
+  <nav>
+    <a href="index.html">Battle Plan</a>
+    <a href="knowledge-base.html">Knowledge Base</a>
+    <a href="#start-here">Start Here</a>
+    <a href="#foundations">Foundations</a>
+    <a href="#techniques">Techniques</a>
+  </nav>
+</div>
+
+<div class="hero">
+  <h2>Papers, Courses &<br>Learning Resources</h2>
+  <p>Everything you need to read to deeply understand the Parameter Golf techniques, organized from beginner to advanced.</p>
+</div>
+
+<!-- ==================== START HERE ==================== -->
+<section id="start-here">
+  <div class="section-label">Beginner</div>
+  <h2>Start Here (If You're New)</h2>
+  <p class="section-desc">Watch these videos and read these tutorials BEFORE diving into papers. They explain the fundamentals visually and interactively.</p>
+
+  <div class="res-grid">
+    <div class="res-card">
+      <div class="res-type video">Video Series</div>
+      <h4><a href="https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ">Andrej Karpathy: Neural Networks Zero to Hero</a></h4>
+      <p>The BEST starting point. Build GPT from scratch, learn backpropagation, tokenization (BPE), and transformers. All in code. Covers exactly what we do in Projects 1-8.</p>
+    </div>
+    <div class="res-card">
+      <div class="res-type video">Single Video</div>
+      <h4><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY">Karpathy: Let's build GPT from scratch</a></h4>
+      <p>2-hour video building a GPT language model step by step. If you watch only ONE thing, watch this. Directly maps to Project 1.</p>
+    </div>
+    <div class="res-card">
+      <div class="res-type blog">Visual Guide</div>
+      <h4><a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer</a></h4>
+      <p>Jay Alammar's famous visual walkthrough of how transformers work. Beautiful diagrams showing attention, multi-head attention, and the full architecture.</p>
+    </div>
+    <div class="res-card">
+      <div class="res-type blog">Interactive Tutorial</div>
+      <h4><a href="https://nlp.seas.harvard.edu/annotated-transformer/">The Annotated Transformer</a></h4>
+      <p>Harvard NLP's line-by-line annotation of the original "Attention Is All You Need" paper, with working PyTorch code.</p>
+    </div>
+    <div class="res-card">
+      <div class="res-type book">Free Textbook</div>
+      <h4><a href="https://www.deeplearningbook.org/">Deep Learning (Goodfellow, Bengio, Courville)</a></h4>
+      <p>THE foundational textbook. Covers optimization, regularization, CNNs, RNNs. Read Chapters 6-8 for the basics behind everything in our projects.</p>
+    </div>
+    <div class="res-card">
+      <div class="res-type book">Interactive Textbook</div>
+      <h4><a href="https://d2l.ai/">Dive into Deep Learning (d2l.ai)</a></h4>
+      <p>Interactive textbook with runnable code. Chapter 11 covers attention and transformers with clear explanations and PyTorch examples.</p>
+    </div>
+    <div class="res-card">
+      <div class="res-type course">University Course</div>
+      <h4><a href="https://web.stanford.edu/class/cs224n/">Stanford CS224N: NLP with Deep Learning</a></h4>
+      <p>Stanford's flagship NLP course. <a href="https://www.youtube.com/playlist?list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ">Full lectures on YouTube</a>. Covers transformers, pretraining, and modern LLM techniques.</p>
+    </div>
+    <div class="res-card">
+      <div class="res-type course">Practical Course</div>
+      <h4><a href="https://huggingface.co/learn/nlp-course">Hugging Face NLP Course</a></h4>
+      <p>Hands-on course using the Hugging Face library. Good for understanding tokenizers, model training pipelines, and practical workflows.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOUNDATIONS ==================== -->
+<section id="foundations">
+  <div class="section-label">Foundation Papers</div>
+  <h2>The Core Papers</h2>
+  <p class="section-desc">These papers define the fundamental building blocks used in every submission. Read them to understand WHY things work, not just how.</p>
+
+  <div class="legend">
+    <span><span class="paper-tag must">MUST READ</span> Essential for this competition</span>
+    <span><span class="paper-tag rec">RECOMMENDED</span> Deepens understanding</span>
+    <span><span class="paper-tag opt">OPTIONAL</span> For the curious</span>
+  </div>
+
+  <h3>The Transformer</h3>
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag must">MUST READ</span> <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a></div>
+    <div class="paper-meta">Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin &middot; 2017</div>
+    <div class="paper-desc">THE paper that started it all. Introduces the Transformer architecture: multi-head self-attention replacing recurrence for sequence modeling. Every model in this competition is a descendant of this architecture.</div>
+    <div class="paper-project">Used in: All Projects (1-8)</div>
+  </div>
+
+  <h3>Position Encoding</h3>
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag must">MUST READ</span> <a href="https://arxiv.org/abs/2104.09864">RoFormer: Enhanced Transformer with Rotary Position Embedding</a></div>
+    <div class="paper-meta">Jianlin Su, Yu Lu, Shengfeng Pan, Ahmed Murtadha, Bo Wen, Yunfeng Liu &middot; 2021</div>
+    <div class="paper-desc">Introduces RoPE — encodes position by rotating Q/K vectors in 2D subspaces. Provides relative position awareness and better length generalization than learned position embeddings. Used in every competitive submission.</div>
+    <div class="paper-project">Used in: Project 7 (Attention Innovations), PR #12 (Partial RoPE)</div>
+  </div>
+
+  <h3>Normalization</h3>
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag rec">RECOMMENDED</span> <a href="https://arxiv.org/abs/1910.07467">Root Mean Square Layer Normalization</a></div>
+    <div class="paper-meta">Biao Zhang, Rico Sennrich &middot; 2019</div>
+    <div class="paper-desc">Simplifies LayerNorm by removing mean-centering, normalizing only by root mean square. Cheaper and works just as well. Used instead of LayerNorm in the competition baseline.</div>
+    <div class="paper-project">Used in: All Projects (via the baseline architecture)</div>
+  </div>
+
+  <h3>Attention Efficiency</h3>
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag must">MUST READ</span> <a href="https://arxiv.org/abs/2305.13245">GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints</a></div>
+    <div class="paper-meta">Ainslie, Lee-Thorp, de Jong, Yang, Jonnalagadda, Ontanon &middot; 2023</div>
+    <div class="paper-desc">Grouped Query Attention — share K/V heads across multiple Q heads. Reduces parameters and KV-cache memory while retaining quality. The competition uses 8 Q heads with 4 KV heads.</div>
+    <div class="paper-project">Used in: Project 7, baseline and all PRs</div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag rec">RECOMMENDED</span> <a href="https://arxiv.org/abs/2205.14135">FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness</a></div>
+    <div class="paper-meta">Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, Christopher Re &middot; 2022</div>
+    <div class="paper-desc">Computes exact attention in tiled blocks, dramatically reducing GPU memory reads/writes. The foundation for efficient transformer training on modern GPUs.</div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag opt">OPTIONAL</span> <a href="https://arxiv.org/abs/2307.08691">FlashAttention-2: Faster Attention with Better Parallelism</a></div>
+    <div class="paper-meta">Tri Dao &middot; 2023</div>
+    <div class="paper-desc">Improved work partitioning and parallelism, reaching closer to theoretical peak FLOPS.</div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag opt">OPTIONAL</span> <a href="https://arxiv.org/abs/2407.08691">FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision</a></div>
+    <div class="paper-meta">Shah, Bikshandi, Zhang, Thakkar, Ramani, Dao &middot; 2024</div>
+    <div class="paper-desc">Exploits H100 Hopper features (TMA, WGMMA, FP8) for further speedups. Used in top competition submissions.</div>
+  </div>
+
+  <h3>Scaling Laws</h3>
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag rec">RECOMMENDED</span> <a href="https://arxiv.org/abs/2001.08361">Scaling Laws for Neural Language Models</a></div>
+    <div class="paper-meta">Kaplan, McCandlish, Henighan, Brown, Chess, Child, Gray, Radford, Wu, Amodei &middot; 2020</div>
+    <div class="paper-desc">Establishes power-law relationships between loss and compute/data/parameters. The competition is framed as L(N) optimization — minimizing loss given fixed parameter count.</div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag opt">OPTIONAL</span> <a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models (Chinchilla)</a></div>
+    <div class="paper-meta">Hoffmann et al. (DeepMind) &middot; 2022</div>
+    <div class="paper-desc">Shows optimal data/parameter tradeoffs. Relevant context for understanding why the competition's constraints are interesting.</div>
+  </div>
+
+  <h3>Tokenization</h3>
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag rec">RECOMMENDED</span> <a href="https://arxiv.org/abs/1508.07909">Neural Machine Translation of Rare Words with Subword Units (BPE)</a></div>
+    <div class="paper-meta">Sennrich, Haddow, Birch &middot; 2015</div>
+    <div class="paper-desc">Adapts Byte Pair Encoding for subword tokenization. The competition uses 1024-token BPE vocabulary via SentencePiece.</div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag opt">OPTIONAL</span> <a href="https://arxiv.org/abs/1808.06226">SentencePiece: A simple and language independent subword tokenizer</a></div>
+    <div class="paper-meta">Taku Kudo, John Richardson &middot; 2018</div>
+    <div class="paper-desc">The tokenizer library used in the competition. Treats input as raw bytes, learns BPE or unigram models.</div>
+  </div>
+</section>
+
+<!-- ==================== TECHNIQUE PAPERS ==================== -->
+<section id="techniques">
+  <div class="section-label">Competition-Specific</div>
+  <h2>Papers Behind Each Technique</h2>
+  <p class="section-desc">Organized by the category of improvement, matching our Knowledge Base and Projects.</p>
+
+  <h3>Quantization & Compression (Projects 2, 8)</h3>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag must">MUST READ</span> <a href="https://arxiv.org/abs/1308.3432">Estimating or Propagating Gradients Through Stochastic Neurons (STE)</a></div>
+    <div class="paper-meta">Yoshua Bengio, Nicholas Leonard, Aaron Courville &middot; 2013</div>
+    <div class="paper-desc">Introduces the Straight-Through Estimator — the trick that makes QAT possible. During the forward pass, weights are quantized (rounded). During the backward pass, gradients flow through as if no rounding happened. This is the mathematical foundation of QAT used in every top submission.</div>
+    <div class="paper-project">Used in: Project 8 (QAT), PRs #6, #8, #13</div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag rec">RECOMMENDED</span> <a href="https://arxiv.org/abs/2210.17323">GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers</a></div>
+    <div class="paper-meta">Frantar, Ashkboos, Hoefler, Alistarh &middot; 2022</div>
+    <div class="paper-desc">Post-training quantization using approximate Hessian information. The "GPTQ-lite" technique in PR #13 is a simplified version: per-row optimal clip percentile search minimizing reconstruction MSE.</div>
+    <div class="paper-project">Used in: PR #13 (GPTQ-lite clip search)</div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag rec">RECOMMENDED</span> <a href="https://arxiv.org/abs/2402.17764">The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits</a></div>
+    <div class="paper-meta">Ma, Wang, Ma, Wang, Wang, Huang, Dong, Wang, Xue, Wei &middot; 2024</div>
+    <div class="paper-desc">BitNet b1.58 — trains LLMs with ternary weights {-1, 0, +1}. Shows competitive performance with massive efficiency gains. Used in the ternary submission (73.7M params in 16MB).</div>
+    <div class="paper-project">Used in: Ternary PR (1.1570 BPB), Binary PR (1.1239 BPB)</div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag opt">OPTIONAL</span> <a href="https://arxiv.org/abs/1712.05877">Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference</a></div>
+    <div class="paper-meta">Jacob et al. (Google) &middot; 2018</div>
+    <div class="paper-desc">Google's quantization-aware training framework. Good background on how fake quantization during training works in practice.</div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag opt">OPTIONAL</span> <a href="https://arxiv.org/abs/1710.03740">Mixed Precision Training</a></div>
+    <div class="paper-meta">Micikevicius et al. (NVIDIA) &middot; 2017</div>
+    <div class="paper-desc">Training with FP16 arithmetic + FP32 master weights. The foundation for the competition's mixed-precision approach (bf16 compute + fp32 master weights + int6 export).</div>
+  </div>
+
+  <h3>Optimizer & Training (Projects 5, 8)</h3>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag must">MUST READ</span> <a href="https://kellerjordan.github.io/posts/muon/">Muon: An Optimizer for Hidden Layers in Transformers</a></div>
+    <div class="paper-meta">Keller Jordan &middot; 2024-2025 &middot; Blog post + <a href="https://github.com/KellerJordan/modded-nanogpt">GitHub</a></div>
+    <div class="paper-desc">The optimizer used by every competitive submission. Uses Newton-Schulz iterations to orthogonalize gradient updates, achieving faster convergence than Adam for transformer matrix weights. The competition codebase is directly forked from modded-nanogpt.</div>
+    <div class="paper-project">Used in: Project 5 (Training Tricks), all PRs from #5 onward</div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag must">MUST READ</span> <a href="https://arxiv.org/abs/1711.05101">Decoupled Weight Decay Regularization (AdamW)</a></div>
+    <div class="paper-meta">Ilya Loshchilov, Frank Hutter &middot; 2017 (ICLR 2019)</div>
+    <div class="paper-desc">Shows that L2 regularization and weight decay are NOT equivalent in Adam. Proposes AdamW which decouples weight decay from the gradient update. WD=0.04 is the competition consensus — it improves both generalization AND quantization quality.</div>
+    <div class="paper-project">Used in: Project 5, PRs #5, #8+</div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag rec">RECOMMENDED</span> <a href="https://arxiv.org/abs/1803.05407">Averaging Weights Leads to Wider Optima and Better Generalization (SWA)</a></div>
+    <div class="paper-meta">Izmailov, Podoprikhin, Garipov, Vetrov, Wilson &middot; 2018</div>
+    <div class="paper-desc">Shows that averaging SGD weights along the training trajectory finds wider (more generalizable) optima. Nearly free to implement. Used alongside EMA in top submissions.</div>
+    <div class="paper-project">Used in: Project 5, PRs #9, #11+</div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag rec">RECOMMENDED</span> <a href="https://arxiv.org/abs/1703.01780">Mean Teachers are Better Role Models (EMA)</a></div>
+    <div class="paper-meta">Tarvainen, Valpola &middot; 2017</div>
+    <div class="paper-desc">Popularized EMA of model weights for better generalization. EMA maintains a running average (ema = 0.997*ema + 0.003*current) every step, producing smoother final weights.</div>
+    <div class="paper-project">Used in: Project 5, PRs #11, #13, #14 (SOTA)</div>
+  </div>
+
+  <h3>Architecture Innovations (Projects 4, 6, 7)</h3>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag must">MUST READ</span> <a href="https://arxiv.org/abs/2603.09078">Exclusive Self-Attention (XSA)</a></div>
+    <div class="paper-meta">2025</div>
+    <div class="paper-desc">Removes the self-referential component from attention output — forcing the model to learn ONLY from other tokens. Applied to deepest layers where self-bias is highest. Zero new parameters, ~2ms/step overhead. Used in all top-5 submissions.</div>
+    <div class="paper-project">Used in: Project 7, PRs #10, #11, #12+</div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag rec">RECOMMENDED</span> <a href="https://arxiv.org/abs/1505.04597">U-Net: Convolutional Networks for Biomedical Image Segmentation</a></div>
+    <div class="paper-meta">Ronneberger, Fischer, Brox &middot; 2015</div>
+    <div class="paper-desc">Introduces the U-shaped encoder-decoder with skip connections. In the competition, transformer layers are split into encoder/decoder halves with skip connections, preventing information loss through deep networks.</div>
+    <div class="paper-project">Used in: Project 4, baseline and all PRs</div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag rec">RECOMMENDED</span> <a href="https://ai.stanford.edu/~amaas/papers/relu_hybrid_icml2013_final.pdf">Rectifier Nonlinearities Improve Neural Network Acoustic Models (Leaky ReLU)</a></div>
+    <div class="paper-meta">Andrew L. Maas, Awni Y. Hannun, Andrew Y. Ng &middot; 2013</div>
+    <div class="paper-desc">Introduces Leaky ReLU which allows a small gradient for negative inputs, preventing "dying neurons." The competition SOTA uses LeakyReLU(0.5)&sup2; — one-line change, -0.003 BPB improvement.</div>
+    <div class="paper-project">Used in: Project 6, PR #14 (SOTA)</div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag opt">OPTIONAL</span> <a href="https://arxiv.org/abs/2408.00118">Gemma 2: Improving Open Language Models at a Practical Size</a></div>
+    <div class="paper-meta">Google DeepMind (Gemma Team) &middot; 2024</div>
+    <div class="paper-desc">Introduces logit softcapping: logits = s * tanh(logits/s) to prevent attention logits from growing too large. Used in the competition baseline with s=30.</div>
+  </div>
+
+  <h3>Evaluation & Test-Time Training (Projects 3, 8)</h3>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag rec">RECOMMENDED</span> <a href="https://arxiv.org/abs/1909.13231">Test-Time Training with Self-Supervision</a></div>
+    <div class="paper-meta">Yu Sun, Xiaolong Wang, Zhuang Liu, John Miller, Alexei Efros, Moritz Hardt &middot; 2020</div>
+    <div class="paper-desc">The foundational TTT paper — adapts model parameters at test time using self-supervised tasks. The competition's "Legal Score-First TTT" builds on this: score a chunk, then train on the already-graded tokens.</div>
+    <div class="paper-project">Used in: PR #4 (LoRA TTT), PR #14 (Legal TTT in SOTA)</div>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag opt">OPTIONAL</span> <a href="https://arxiv.org/abs/2407.04620">Learning to (Learn at Test Time): RNNs with Expressive Hidden States</a></div>
+    <div class="paper-meta">Yu Sun, Xinhao Li, Karan Dalal, et al. &middot; 2024</div>
+    <div class="paper-desc">TTT as a sequence model layer — the hidden state IS a model that updates itself via gradient descent on each token.</div>
+  </div>
+
+  <h3>Knowledge Distillation (Future Technique)</h3>
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag opt">OPTIONAL</span> <a href="https://arxiv.org/abs/1503.02531">Distilling the Knowledge in a Neural Network</a></div>
+    <div class="paper-meta">Geoffrey Hinton, Oriol Vinyals, Jeff Dean &middot; 2015</div>
+    <div class="paper-desc">Train a small "student" network to match the soft outputs of a larger "teacher." Could be useful for training a better 16MB model from a larger unconstrained one.</div>
+  </div>
+
+  <h3>Compression Algorithm</h3>
+  <div class="paper">
+    <div class="paper-title"><span class="paper-tag opt">OPTIONAL</span> <a href="https://www.rfc-editor.org/rfc/rfc8878">Zstandard Compression (RFC 8878)</a></div>
+    <div class="paper-meta">Yann Collet (Facebook/Meta) &middot; 2016 &middot; <a href="https://github.com/facebook/zstd">GitHub</a></div>
+    <div class="paper-desc">Fast lossless compression with high ratios. zstd level 22 saves ~1.5MB over zlib on int6 data — enough to add an extra transformer layer in the competition.</div>
+  </div>
+</section>
+
+<!-- ==================== CODEBASE REFERENCES ==================== -->
+<section id="code">
+  <div class="section-label">Code & Projects</div>
+  <h2>Important Codebases</h2>
+  <p class="section-desc">Study these repositories to understand the practical implementations.</p>
+
+  <div class="res-grid">
+    <div class="res-card">
+      <div class="res-type blog">Competition Repo</div>
+      <h4><a href="https://github.com/openai/parameter-golf">openai/parameter-golf</a></h4>
+      <p>The competition itself. All submissions, baseline code, and leaderboard. Start here for the actual code.</p>
+    </div>
+    <div class="res-card">
+      <div class="res-type blog">Parent Project</div>
+      <h4><a href="https://github.com/KellerJordan/modded-nanogpt">modded-nanogpt (NanoGPT Speedrun)</a></h4>
+      <p>The community that Parameter Golf grew from. Muon optimizer was developed here. Great for understanding training optimization history.</p>
+    </div>
+    <div class="res-card">
+      <div class="res-type blog">Educational</div>
+      <h4><a href="https://github.com/karpathy/nanoGPT">karpathy/nanoGPT</a></h4>
+      <p>Minimal GPT training code (~300 lines core). The best way to understand GPT training from the ground up. Read this before the competition code.</p>
+    </div>
+    <div class="res-card">
+      <div class="res-type blog">Tokenization</div>
+      <h4><a href="https://github.com/karpathy/minbpe">karpathy/minbpe</a></h4>
+      <p>Minimal BPE tokenizer in pure Python. Understand how text becomes tokens — essential for grasping the BPB metric.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== READING ORDER ==================== -->
+<section id="reading-order">
+  <div class="section-label">Suggested Path</div>
+  <h2>Recommended Reading Order</h2>
+  <p class="section-desc">If you're new and want to learn efficiently, follow this order. Each step builds on the previous.</p>
+
+  <div class="paper" style="border-color:var(--green)">
+    <div class="paper-title" style="color:var(--green)">Week 1: Foundations</div>
+    <div class="paper-desc">
+      1. Watch <a href="https://www.youtube.com/watch?v=kCc8FmEb1nY">Karpathy's "Let's build GPT"</a> (2 hours)<br>
+      2. Read <a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer</a> (1 hour)<br>
+      3. Run <strong>Projects 1-3</strong> from our learning projects (1.5 hours)<br>
+      4. Skim <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> — focus on Section 3 (Architecture)
+    </div>
+  </div>
+
+  <div class="paper" style="border-color:var(--blue)">
+    <div class="paper-title" style="color:var(--blue)">Week 2: Training & Optimization</div>
+    <div class="paper-desc">
+      5. Run <strong>Projects 4-5</strong> (architecture + training tricks) (1 hour)<br>
+      6. Read <a href="https://kellerjordan.github.io/posts/muon/">Keller Jordan's Muon blog post</a> (30 min)<br>
+      7. Read <a href="https://arxiv.org/abs/1711.05101">AdamW paper</a> — focus on Section 2 (why weight decay differs from L2)<br>
+      8. Read <a href="https://arxiv.org/abs/1803.05407">SWA paper</a> — focus on Section 2 (the algorithm)
+    </div>
+  </div>
+
+  <div class="paper" style="border-color:var(--purple)">
+    <div class="paper-title" style="color:var(--purple)">Week 3: Quantization & Compression</div>
+    <div class="paper-desc">
+      9. Run <strong>Project 6</strong> (activations) and <strong>Project 8</strong> (full stack) (1 hour)<br>
+      10. Read <a href="https://arxiv.org/abs/1308.3432">STE paper by Bengio</a> — the math behind QAT (30 min)<br>
+      11. Skim <a href="https://arxiv.org/abs/2210.17323">GPTQ paper</a> — Section 3 (the algorithm)<br>
+      12. Skim <a href="https://arxiv.org/abs/2402.17764">BitNet b1.58</a> — understand the ternary approach
+    </div>
+  </div>
+
+  <div class="paper" style="border-color:var(--orange)">
+    <div class="paper-title" style="color:var(--orange)">Week 4: Advanced Attention & Evaluation</div>
+    <div class="paper-desc">
+      13. Run <strong>Project 7</strong> (attention innovations) (30 min)<br>
+      14. Read <a href="https://arxiv.org/abs/2104.09864">RoPE paper</a> — Section 3 (the rotation idea)<br>
+      15. Read <a href="https://arxiv.org/abs/2305.13245">GQA paper</a> (short, clear)<br>
+      16. Read <a href="https://arxiv.org/abs/2603.09078">XSA paper</a> (very recent, competition-specific)<br>
+      17. Read competition <a href="knowledge-base.html">Knowledge Base</a> and study top PR READMEs
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BLOGS ==================== -->
+<section>
+  <div class="section-label">Ongoing Learning</div>
+  <h2>Blogs & Writers to Follow</h2>
+
+  <div class="res-grid">
+    <div class="res-card">
+      <div class="res-type blog">Blog</div>
+      <h4><a href="https://lilianweng.github.io/">Lilian Weng's Blog</a></h4>
+      <p>Exceptional survey posts on attention, transformers, quantization, and more. Her "Attention? Attention!" post is legendary.</p>
+    </div>
+    <div class="res-card">
+      <div class="res-type blog">Blog</div>
+      <h4><a href="https://jalammar.github.io/">Jay Alammar's Blog</a></h4>
+      <p>Visual explanations of ML concepts. His illustrated guides to GPT-2, BERT, and transformers are the gold standard for visual learners.</p>
+    </div>
+    <div class="res-card">
+      <div class="res-type blog">Blog</div>
+      <h4><a href="http://karpathy.github.io/">Andrej Karpathy's Blog</a></h4>
+      <p>"The Unreasonable Effectiveness of RNNs" and "A Recipe for Training Neural Networks" are must-reads for practical ML wisdom.</p>
+    </div>
+    <div class="res-card">
+      <div class="res-type blog">Discord</div>
+      <h4><a href="https://discord.com/invite/openai">OpenAI Discord (#parameter-golf)</a></h4>
+      <p>Active discussion channels where competition participants share techniques, ask questions, and post results in real time.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Parameter Golf Reading List &middot; <a href="index.html">Battle Plan</a> &middot; <a href="knowledge-base.html">Knowledge Base</a> &middot; <a href="https://github.com/openai/parameter-golf">GitHub</a></p>
+</footer>
+
+</body>
+</html>

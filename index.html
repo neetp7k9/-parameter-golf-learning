@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parameter Golf - Battle Plan</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --border: #2a2a3a;
+    --text: #e0e0e8;
+    --text-dim: #8888a0;
+    --accent: #6c5ce7;
+    --accent2: #a29bfe;
+    --green: #00b894;
+    --green-dim: #00b89433;
+    --orange: #fdcb6e;
+    --orange-dim: #fdcb6e22;
+    --red: #e17055;
+    --red-dim: #e1705522;
+    --blue: #74b9ff;
+    --blue-dim: #74b9ff22;
+    --cyan: #81ecec;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, #6c5ce722 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 20% 80%, #00b89411 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 80% 20%, #74b9ff11 0%, transparent 70%);
+  }
+
+  .hero-content { position: relative; max-width: 800px; }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 0.4rem 1.2rem;
+    border: 1px solid var(--accent);
+    border-radius: 100px;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, #fff 0%, var(--accent2) 50%, var(--cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--text-dim);
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat .num {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-stat .label {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .num.green { color: var(--green); }
+  .num.orange { color: var(--orange); }
+  .num.blue { color: var(--blue); }
+  .num.accent { color: var(--accent2); }
+
+  /* Nav */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    background: rgba(10,10,15,0.85);
+  }
+
+  nav .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  nav .inner::-webkit-scrollbar { display: none; }
+
+  nav a {
+    padding: 1rem 1rem;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+
+  nav a:hover, nav a.active {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Sections */
+  section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+
+  section + section { border-top: 1px solid var(--border); }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-desc {
+    color: var(--text-dim);
+    margin-bottom: 3rem;
+    max-width: 700px;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--accent2);
+  }
+
+  /* Cards */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-icon.green { background: var(--green-dim); }
+  .card-icon.orange { background: var(--orange-dim); }
+  .card-icon.red { background: var(--red-dim); }
+  .card-icon.blue { background: var(--blue-dim); }
+
+  .card h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .card p { font-size: 0.88rem; color: var(--text-dim); }
+
+  .card .impact {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .impact.high { background: var(--green-dim); color: var(--green); }
+  .impact.med { background: var(--orange-dim); color: var(--orange); }
+  .impact.low { background: var(--blue-dim); color: var(--blue); }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 2.5rem; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0.6rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--green), var(--orange));
+    border-radius: 2px;
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+  }
+
+  .tl-item:last-child { margin-bottom: 0; }
+
+  .tl-dot {
+    position: absolute;
+    left: -2.15rem;
+    top: 0.35rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    background: var(--bg);
+  }
+
+  .tl-item.done .tl-dot { background: var(--green); border-color: var(--green); }
+  .tl-item.active .tl-dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent)33; }
+
+  .tl-phase {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .tl-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0.25rem 0 0.5rem;
+  }
+
+  .tl-body { color: var(--text-dim); font-size: 0.9rem; }
+
+  .tl-body ul {
+    list-style: none;
+    margin-top: 0.75rem;
+  }
+
+  .tl-body li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .tl-body li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--border);
+  }
+
+  .tl-bpb {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--green-dim);
+    color: var(--green);
+    border-radius: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Table */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 1.5rem 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  thead { background: var(--surface2); }
+
+  th {
+    text-align: left;
+    padding: 0.85rem 1rem;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  tr:hover td { background: var(--surface); }
+
+  .bpb-val {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .bpb-val.best { color: var(--green); }
+
+  /* Code block */
+  .code-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.82rem;
+    overflow-x: auto;
+    line-height: 1.8;
+    margin: 1rem 0;
+    color: var(--text-dim);
+  }
+
+  .code-block .cmd { color: var(--cyan); }
+  .code-block .flag { color: var(--orange); }
+  .code-block .val { color: var(--green); }
+  .code-block .comment { color: #555570; }
+
+  /* Architecture diagram */
+  .arch-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 0.78rem;
+    line-height: 1.7;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+  }
+
+  .arch-box .layer { color: var(--accent2); }
+  .arch-box .param { color: var(--green); }
+  .arch-box .note { color: var(--text-dim); }
+
+  /* Strategy columns */
+  .strat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+
+  .strat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+
+  .strat-card h4 {
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .strat-card ul {
+    list-style: none;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+
+  .strat-card li {
+    padding: 0.35rem 0;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .strat-card li::before {
+    content: '\2192';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* Flowchart */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 1.5rem 0;
+  }
+
+  .flow-node {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .flow-node .fbpb {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--green);
+    font-variant-numeric: tabular-nums;
+    margin-top: 0.15rem;
+  }
+
+  .flow-arrow {
+    color: var(--text-dim);
+    font-size: 1.2rem;
+  }
+
+  /* Phase badges */
+  .phase-badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .phase-badge.setup { background: var(--blue-dim); color: var(--blue); }
+  .phase-badge.build { background: var(--accent)33; color: var(--accent2); }
+  .phase-badge.research { background: var(--orange-dim); color: var(--orange); }
+  .phase-badge.deploy { background: var(--green-dim); color: var(--green); }
+  .phase-badge.submit { background: var(--red-dim); color: var(--red); }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+  }
+
+  footer a { color: var(--accent2); text-decoration: none; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    section { padding: 3rem 1.25rem; }
+    .hero-stats { gap: 1.5rem; }
+    .hero-stat .num { font-size: 1.5rem; }
+    .card-grid { grid-template-columns: 1fr; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">OpenAI Model Craft Challenge</div>
+    <h1>Parameter Golf<br>Battle Plan</h1>
+    <p>Train the best language model that fits in 16MB and trains in under 10 minutes on 8xH100s. Our step-by-step strategy to compete.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num green">1.1194</span>
+        <span class="label">Current SOTA (bpb)</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num orange">16 MB</span>
+        <span class="label">Artifact Limit</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num blue">10 min</span>
+        <span class="label">Training Budget</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num accent">Apr 30</span>
+        <span class="label">Deadline</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== NAV ==================== -->
+<nav>
+  <div class="inner">
+    <a href="#overview">Overview</a>
+    <a href="#baseline">Baseline</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#techniques">Techniques</a>
+    <a href="#plan">Step-by-Step Plan</a>
+    <a href="#architecture">Target Architecture</a>
+    <a href="#commands">Commands</a>
+    <a href="#submission">Submission</a>
+    <a href="knowledge-base.html" style="color:var(--green)">Knowledge Base</a>
+    <a href="references.html" style="color:var(--orange)">Reading List</a>
+  </div>
+</nav>
+
+<!-- ==================== OVERVIEW ==================== -->
+<section id="overview">
+  <div class="section-label">The Challenge</div>
+  <h2>What is Parameter Golf?</h2>
+  <p class="section-desc">A competition to train the highest-performing language model under extreme constraints. Think of it as L(N) optimization &mdash; minimize loss given a fixed parameter count.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon green">&#9889;</div>
+      <h4>16MB Artifact Limit</h4>
+      <p>Your entire submission &mdash; training code + compressed model weights &mdash; must fit in 16,000,000 bytes. This forces aggressive quantization and clever architecture design.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon orange">&#9201;</div>
+      <h4>10-Minute Training Cap</h4>
+      <p>Training must complete in under 600 seconds on 8xH100 SXM GPUs. Evaluation gets an additional 10-minute budget. Every millisecond per step matters.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon blue">&#128200;</div>
+      <h4>Bits Per Byte (BPB)</h4>
+      <p>Scored on FineWeb validation set compression. BPB is tokenizer-agnostic: (cross_entropy / ln(2)) &times; (tokens / bytes). Lower is better.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon red">&#128202;</div>
+      <h4>Statistical Significance</h4>
+      <p>New records must beat SOTA by &ge;0.005 nats with p&lt;0.01, demonstrated across 3+ seeds. No lucky runs &mdash; only consistent improvement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BASELINE ==================== -->
+<section id="baseline">
+  <div class="section-label">Starting Point</div>
+  <h2>Baseline Architecture</h2>
+  <p class="section-desc">The official baseline scores 1.2244 bpb. Understanding every component is critical &mdash; every top submission builds directly on this code.</p>
+
+  <div class="arch-box">
+<span class="note">// Baseline: 9-layer GPT, ~16M params, 1.2244 bpb</span>
+
+<span class="layer">Embedding</span>       vocab=<span class="param">1024</span> (SentencePiece BPE), dim=<span class="param">512</span>, tied input/output
+<span class="layer">Transformer</span>     <span class="param">9</span> layers, U-Net skip (4 encoder + 5 decoder)
+  <span class="layer">Attention</span>     <span class="param">8</span> heads, <span class="param">4</span> KV heads (GQA), head_dim=<span class="param">64</span>
+                  RoPE (base=10000), QK RMSNorm, learnable q_gain
+                  Logit softcap = tanh(x/30)*30
+  <span class="layer">MLP</span>           <span class="param">2x</span> expansion (hidden=1024), relu&sup2; activation
+  <span class="layer">Norm</span>          RMSNorm (no learnable params)
+  <span class="layer">Residual</span>      attn_scale + mlp_scale + resid_mix (per-layer)
+
+<span class="layer">Optimizer</span>       Muon (matrices, lr=0.04, mom=0.95, 5 NS steps)
+                  Adam (embeddings lr=0.05, scalars lr=0.04)
+<span class="layer">Training</span>        batch=524K tokens, seq_len=1024, warmdown=1200 iters
+                  Max wallclock = 600s &rarr; ~13,780 steps
+<span class="layer">Quantization</span>    Post-training int8 per-row + zlib level 9
+  </div>
+
+  <div class="card-grid" style="margin-top:1.5rem">
+    <div class="card">
+      <h4>Key Weakness: Quantization</h4>
+      <p>Int8 + zlib wastes bytes. With int6 QAT + zstd-22, we can fit 11 layers and 3x MLP in the same 16MB. The quantization gap drops from ~0.007 bpb to ~0.001.</p>
+    </div>
+    <div class="card">
+      <h4>Key Weakness: Evaluation</h4>
+      <p>Non-overlapping 1024-token chunks mean tokens at the start of each chunk have very little context. Sliding window eval with stride=64 gives -0.032 bpb for free.</p>
+    </div>
+    <div class="card">
+      <h4>Key Weakness: Architecture</h4>
+      <p>Only 9 layers with 2x MLP. Top entries use 11 layers, 3x MLP, XSA, Partial RoPE, SmearGate, and BigramHash &mdash; all fitting within the same artifact budget.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== LEADERBOARD ==================== -->
+<section id="leaderboard">
+  <div class="section-label">Competition State</div>
+  <h2>Leaderboard (as of March 28, 2026)</h2>
+  <p class="section-desc">Each record builds on the previous &mdash; the SOTA is a carefully layered stack of ~15 techniques. Understanding this lineage is our roadmap.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date</th>
+          <th>Entry</th>
+          <th>BPB</th>
+          <th>Key Technique Added</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td><td>03-23</td>
+          <td>LeakyReLU&sup2; + Legal TTT + Parallel Muon</td>
+          <td><span class="bpb-val best">1.1194</span></td>
+          <td>LeakyReLU(0.5)&sup2;, Score-First TTT, Parameter Banking</td>
+        </tr>
+        <tr>
+          <td>2</td><td>03-22</td>
+          <td>11L EMA + GPTQ-lite + warmdown3500</td>
+          <td><span class="bpb-val">1.1228</span></td>
+          <td>GPTQ-lite clip search, EMA(0.997), warmdown=3500</td>
+        </tr>
+        <tr>
+          <td>3</td><td>03-21</td>
+          <td>11L Partial RoPE + LN Scale + EMA + XSA4</td>
+          <td><span class="bpb-val">1.1248</span></td>
+          <td>Partial RoPE (16/64 dims), LN Scale 1/&radic;(L+1)</td>
+        </tr>
+        <tr>
+          <td>4</td><td>03-20</td>
+          <td>11L XSA4 + EMA + Int6 MLP3x</td>
+          <td><span class="bpb-val">1.1271</span></td>
+          <td>XSA on last 4 layers, EMA replacing SWA</td>
+        </tr>
+        <tr>
+          <td>5</td><td>03-20</td>
+          <td>11L Efficient Partial XSA</td>
+          <td><span class="bpb-val">1.1307</span></td>
+          <td>Memory-efficient XSA (GQA-aware), FlashAttention 3</td>
+        </tr>
+        <tr>
+          <td>6</td><td>03-20</td>
+          <td>10L Int5-MLP + BigramHash(10240)</td>
+          <td><span class="bpb-val">1.1428</span></td>
+          <td>Int5 for MLP, BigramHash(10240), SWA</td>
+        </tr>
+        <tr>
+          <td>7</td><td>03-20</td>
+          <td>Int6 MLP3x + SmearGate + BigramHash</td>
+          <td><span class="bpb-val">1.1458</span></td>
+          <td>SmearGate, BigramHash(4096), OrthoInit, Muon WD</td>
+        </tr>
+        <tr>
+          <td>8</td><td>03-20</td>
+          <td>11L MLP3x + Int6 QAT</td>
+          <td><span class="bpb-val">1.1502</span></td>
+          <td>11 layers, 3x MLP, STE int6 QAT, zstd-22</td>
+        </tr>
+        <tr>
+          <td>9</td><td>03-19</td>
+          <td>SmearGate + OrthoInit + Muon WD</td>
+          <td><span class="bpb-val">1.1556</span></td>
+          <td>SmearGate, BigramHash, OrthoInit, Muon WD=0.01</td>
+        </tr>
+        <tr>
+          <td>10</td><td>03-19</td>
+          <td>Sliding Window Eval</td>
+          <td><span class="bpb-val">1.1925</span></td>
+          <td>stride=64 sliding eval (pure eval trick)</td>
+        </tr>
+        <tr>
+          <td>11</td><td>03-19</td>
+          <td>LoRA TTT</td>
+          <td><span class="bpb-val">1.1928</span></td>
+          <td>Rank-8 LoRA test-time training per document</td>
+        </tr>
+        <tr style="color: var(--text-dim)">
+          <td>&mdash;</td><td>03-17</td>
+          <td>Naive Baseline</td>
+          <td><span class="bpb-val">1.2244</span></td>
+          <td>9L, 512d, int8+zlib (starting point)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:2.5rem">SOTA Lineage</h3>
+  <p style="color:var(--text-dim);font-size:0.9rem;margin-bottom:1.5rem;">The path from baseline to #1 &mdash; each node adds specific techniques on top of the previous:</p>
+
+  <div class="flow">
+    <div class="flow-node">Baseline<span class="fbpb">1.2244</span></div>
+    <span class="flow-arrow">&rarr;</span>
+    <div class="flow-node">Sliding Eval<span class="fbpb">1.1925</span></div>
+    <span class="flow-arrow">&rarr;</span>
+    <div class="flow-node">10L + Muon WD<span class="fbpb">1.1748</span></div>
+    <span class="flow-arrow">&rarr;</span>
+    <div class="flow-node">3x MLP + Int6 QAT<span class="fbpb">1.1502</span></div>
+    <span class="flow-arrow">&rarr;</span>
+    <div class="flow-node">XSA + EMA<span class="fbpb">1.1271</span></div>
+    <span class="flow-arrow">&rarr;</span>
+    <div class="flow-node">Partial RoPE<span class="fbpb">1.1248</span></div>
+    <span class="flow-arrow">&rarr;</span>
+    <div class="flow-node">GPTQ-lite<span class="fbpb">1.1233</span></div>
+    <span class="flow-arrow">&rarr;</span>
+    <div class="flow-node" style="border-color:var(--green)">LeakyReLU&sup2; + TTT<span class="fbpb">1.1194</span></div>
+  </div>
+</section>
+
+<!-- ==================== TECHNIQUES ==================== -->
+<section id="techniques">
+  <div class="section-label">Arsenal</div>
+  <h2>Technique Encyclopedia</h2>
+  <p class="section-desc">Every proven technique from the leaderboard, organized by category with measured BPB impact.</p>
+
+  <h3 style="margin-top:2rem">A. Evaluation Techniques (Free Gains)</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Sliding Window Eval</h4>
+      <p>Overlapping windows at stride=64. Each token scored with near-maximum context (960+ tokens vs avg ~512). Every entry from 1.1925 onward uses this.</p>
+      <span class="impact high">-0.032 bpb (free)</span>
+    </div>
+    <div class="card">
+      <h4>Legal Score-First TTT</h4>
+      <p>Split validation into 32K-token chunks. For each chunk: SCORE first (inference only), then TRAIN on the already-graded tokens (3 epochs SGD, lr=0.002). Takes ~410s of the eval budget.</p>
+      <span class="impact med">-0.003 to -0.004 bpb</span>
+    </div>
+    <div class="card">
+      <h4>Document-Isolated Eval</h4>
+      <p>Evaluate documents independently using BOS boundaries. Prevents context bleeding across unrelated documents in the validation set.</p>
+      <span class="impact low">-0.011 bpb</span>
+    </div>
+  </div>
+
+  <h3 style="margin-top:2.5rem">B. Architecture Innovations</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>11 Layers + 3x MLP</h4>
+      <p>More layers and wider MLPs (hidden=1536) funded by int6 quantization. U-Net split: 5 encoder + 6 decoder layers with skip connections.</p>
+      <span class="impact high">enables ~1.15 bpb</span>
+    </div>
+    <div class="card">
+      <h4>Cross-Layer Self-Attention (XSA)</h4>
+      <p>After standard attention, subtract the component aligned with each token's own value vector. GQA-aware reshape avoids memory doubling. Applied to last 3-4 layers only.</p>
+      <span class="impact high">-0.002 to -0.005 bpb</span>
+    </div>
+    <div class="card">
+      <h4>Partial RoPE (16/64 dims)</h4>
+      <p>Only 16 of 64 head dimensions get rotary positional embeddings. The remaining 48 dims learn position-invariant patterns. Small models lack capacity for full positional encoding.</p>
+      <span class="impact med">-0.002 bpb</span>
+    </div>
+    <div class="card">
+      <h4>LeakyReLU(0.5)&sup2;</h4>
+      <p>Replace relu(x)&sup2; with leaky_relu(x, 0.5)&sup2;. Preserves negative gradient flow to prevent dead neurons while keeping non-negative outputs. Used in SOTA.</p>
+      <span class="impact high">-0.003 bpb</span>
+    </div>
+    <div class="card">
+      <h4>SmearGate + BigramHash</h4>
+      <p>SmearGate: per-dim gate blending current + previous token embedding. BigramHash: hash(prev, cur) into 2048-3072 buckets of dim=128 for bigram-level context in embeddings.</p>
+      <span class="impact med">-0.002 bpb combined</span>
+    </div>
+    <div class="card">
+      <h4>LN Scale: 1/&radic;(L+1)</h4>
+      <p>Scale RMSNorm outputs by 1/&radic;(layer_index + 1), damping deeper layer contributions. Zero new parameters, improves training stability.</p>
+      <span class="impact low">-0.001 bpb</span>
+    </div>
+  </div>
+
+  <h3 style="margin-top:2.5rem">C. Quantization Strategies</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>STE Int6 QAT</h4>
+      <p>Fake-quantize weights to 6-bit [-32,31] during training with straight-through estimator gradients. Late QAT: only activate when LR scale &lt; 0.15. Model learns quantization robustness.</p>
+      <span class="impact high">enables 11L in 16MB</span>
+    </div>
+    <div class="card">
+      <h4>GPTQ-lite Clip Search</h4>
+      <p>For each weight row, test 5 clip percentiles (0.999 to 1.0), pick minimum MSE. Zero training cost, applied during post-training quantization only.</p>
+      <span class="impact low">-0.0006 bpb</span>
+    </div>
+    <div class="card">
+      <h4>Mixed Precision Export</h4>
+      <p>Block weights: int6 per-row. Embeddings: FP16 passthrough (critical). Control tensors: fp32. Compression: zstd level 22 or LZMA. Int8 embedding hurts significantly.</p>
+      <span class="impact high">saves ~2MB vs naive int8</span>
+    </div>
+    <div class="card">
+      <h4>Ternary / Binary (Experimental)</h4>
+      <p>BitNet b1.58 ternary {-1,0,+1} at ~1.6 bits/param or binary {-1,+1} at 1 bit/param. Enables 74-106M params in 16MB. Best binary: 1.1239 bpb (2hr training).</p>
+      <span class="impact med">high risk, high reward</span>
+    </div>
+  </div>
+
+  <h3 style="margin-top:2.5rem">D. Training Optimizations</h3>
+  <div class="card-grid">
+    <div class="card">
+      <h4>Muon Weight Decay</h4>
+      <p>Decoupled WD=0.04 on Muon + AdamW. Consensus across all top entries. Combined with momentum warmup 0.92&rarr;0.99 over 1500 steps and matrix_lr=0.025.</p>
+      <span class="impact high">significant improvement</span>
+    </div>
+    <div class="card">
+      <h4>EMA + Tight SWA</h4>
+      <p>EMA: 0.997 decay every step for continuous smoothing. Tight SWA: checkpoint average every 50 steps when LR scale&lt;0.2 (~13 checkpoints). They stack well together.</p>
+      <span class="impact med">-0.001 to -0.002 bpb</span>
+    </div>
+    <div class="card">
+      <h4>OrthoInit + FlashAttention 3</h4>
+      <p>Orthogonal initialization (gain=1.0) for all linear layers with muP-scaled output projections. FA3 for faster attention kernels (~2ms/step savings).</p>
+      <span class="impact low">convergence + speed</span>
+    </div>
+    <div class="card">
+      <h4>Warmdown 3000-3500 iters</h4>
+      <p>Extended warmdown (vs baseline 1200) helps with ~7000 total steps in 600s. Grad clip=0.3 for training stability. Seq_len=2048 is standard.</p>
+      <span class="impact low">-0.001 bpb</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STEP BY STEP PLAN ==================== -->
+<section id="plan">
+  <div class="section-label">Execution</div>
+  <h2>Step-by-Step Battle Plan</h2>
+  <p class="section-desc">Six phases from zero to submission. Each phase builds on the previous, with clear checkpoints and expected BPB scores.</p>
+
+  <div class="timeline">
+
+    <!-- Phase 1 -->
+    <div class="tl-item done">
+      <div class="tl-dot"></div>
+      <span class="tl-phase"><span class="phase-badge setup">Phase 1</span> &mdash; Day 1-2</span>
+      <div class="tl-title">Setup & Understand the Baseline</div>
+      <div class="tl-body">
+        <p>Get the local environment running on Apple Silicon, study every line of the baseline code, and read all leaderboard submissions to understand the winning stack.</p>
+        <ul>
+          <li>Clone repo, create venv, install MLX + PyTorch dependencies</li>
+          <li>Download FineWeb dataset (--train-shards 1 for local smoke tests)</li>
+          <li>Run baseline MLX training (200 iters) to verify setup</li>
+          <li>Deep study of train_gpt.py: Hyperparameters, Muon optimizer, BPB evaluation, int8 quantization, data loading, transformer architecture, training loop</li>
+          <li>Read all 20 leaderboard READMEs and map the technique lineage</li>
+          <li>Identify which techniques are architecture / quantization / training / eval</li>
+        </ul>
+        <span class="tl-bpb">Checkpoint: understand how 1.2244 &rarr; 1.1194 happened</span>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="tl-item done">
+      <div class="tl-dot"></div>
+      <span class="tl-phase"><span class="phase-badge build">Phase 2</span> &mdash; Day 3-5</span>
+      <div class="tl-title">Implement the Proven Stack (Low-Hanging Fruit)</div>
+      <div class="tl-body">
+        <p>Reproduce the known winning techniques step by step, validating each improvement independently before combining.</p>
+        <ul>
+          <li><strong>Step 2a: Sliding Window Eval</strong> &mdash; Add EVAL_STRIDE=64, modify eval_val() to score only rightmost stride tokens per overlapping window. Expected: ~1.1925 bpb</li>
+          <li><strong>Step 2b: 10-11 Layers + 3x MLP</strong> &mdash; NUM_LAYERS=11, MLP_MULT=3 (hidden=1536), TRAIN_SEQ_LEN=2048. Must pair with int6 to fit in 16MB</li>
+          <li><strong>Step 2c: Int6 QAT + zstd</strong> &mdash; STE fake-quantization during training, late QAT (LR scale&lt;0.15), replace zlib with zstd-22, FP16 embed passthrough</li>
+          <li><strong>Step 2d: Training Improvements</strong> &mdash; Muon WD=0.04, OrthoInit, momentum warmup 0.92&rarr;0.99/1500steps, warmdown=3000, grad_clip=0.3, updated LRs (matrix=0.025, scalar=0.025, tied_embed=0.035)</li>
+          <li><strong>Step 2e: SmearGate + BigramHash</strong> &mdash; Per-dim embedding gate + bigram hash table (2048 buckets, dim=128)</li>
+        </ul>
+        <span class="tl-bpb">Checkpoint: ~1.15 bpb (matching mid-leaderboard)</span>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="tl-item done">
+      <div class="tl-dot"></div>
+      <span class="tl-phase"><span class="phase-badge build">Phase 3</span> &mdash; Day 6-8</span>
+      <div class="tl-title">Advanced Architecture + Training</div>
+      <div class="tl-body">
+        <p>Add the advanced techniques that separate top-5 entries from mid-tier. These require more careful implementation.</p>
+        <ul>
+          <li><strong>XSA on last 4 layers</strong> &mdash; Subtract self-value-aligned component from attention output. GQA-aware implementation (free reshape, no repeat_interleave). ~2ms/step overhead</li>
+          <li><strong>Partial RoPE (16/64 dims)</strong> &mdash; Only 25% of head dims get positional encoding</li>
+          <li><strong>LN Scale 1/&radic;(L+1)</strong> &mdash; Damp deeper layer norms. Zero extra params</li>
+          <li><strong>EMA(0.997) + Tight SWA</strong> &mdash; Continuous weight averaging + discrete checkpoint merging. Applied before quantization</li>
+          <li><strong>GPTQ-lite clip search</strong> &mdash; Per-row optimal percentile selection during post-training quantization</li>
+          <li><strong>LeakyReLU(0.5)&sup2;</strong> &mdash; Drop-in replacement for relu&sup2; in MLP</li>
+          <li><strong>FlashAttention 3</strong> &mdash; Import kernels package, faster attention</li>
+        </ul>
+        <span class="tl-bpb">Checkpoint: ~1.12 bpb (matching SOTA pre-TTT)</span>
+      </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="tl-item active">
+      <div class="tl-dot"></div>
+      <span class="tl-phase"><span class="phase-badge research">Phase 4</span> &mdash; Day 9-12</span>
+      <div class="tl-title">Beat the SOTA: Novel Research</div>
+      <div class="tl-body">
+        <p>With the full known stack reproduced, explore novel improvements. We need to beat 1.1194 by &ge;0.005 nats to make the leaderboard.</p>
+        <ul>
+          <li><strong>Legal Score-First TTT</strong> &mdash; Implement stateless TTT: score chunk, then SGD on graded tokens. 3 epochs, lr=0.002, all blocks unfrozen. ~410s eval budget</li>
+          <li><strong>Deeper XSA</strong> &mdash; Test XSA on 5-6 layers instead of 4</li>
+          <li><strong>Int4 MLP + Int6 attention</strong> &mdash; Push MLP quantization more aggressively</li>
+          <li><strong>MoE with sparse gating</strong> &mdash; 2-4 experts per MLP, 1-2 active per token</li>
+          <li><strong>Depth recurrence</strong> &mdash; Share weights across groups of layers</li>
+          <li><strong>Adaptive TTT learning rate</strong> &mdash; Per-chunk LR tuning</li>
+          <li><strong>Better compression</strong> &mdash; LZMA, custom entropy coding</li>
+          <li><strong>Larger tokenizer</strong> &mdash; 2048-4096 vocab with factored embedding</li>
+        </ul>
+        <span class="tl-bpb">Target: &lt;1.115 bpb (beating SOTA)</span>
+      </div>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <span class="tl-phase"><span class="phase-badge deploy">Phase 5</span> &mdash; Day 12-14</span>
+      <div class="tl-title">Cloud GPU Validation</div>
+      <div class="tl-body">
+        <p>Move from local iteration to cloud validation. Apply for compute grant, validate on 8xH100 SXM, collect statistically significant results.</p>
+        <ul>
+          <li>Apply for OpenAI compute grant ($1M pool via Runpod)</li>
+          <li>Set up Runpod with SSH keys + official Parameter Golf template</li>
+          <li>Iterate on 1xH100 ($3/hr) &mdash; aim for 50-100 experiment runs</li>
+          <li>Final validation on 8xH100 SXM ($20/hr) &mdash; 3-5 seeds</li>
+          <li>Verify: artifact &lt; 16,000,000 bytes, train &lt; 600s, eval &lt; 600s</li>
+          <li>Compute t-test for p&lt;0.01, confirm &ge;0.005 nats improvement</li>
+        </ul>
+        <span class="tl-bpb">Checkpoint: 3+ seeds, reproducible, under all limits</span>
+      </div>
+    </div>
+
+    <!-- Phase 6 -->
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <span class="tl-phase"><span class="phase-badge submit">Phase 6</span> &mdash; Day 14-16</span>
+      <div class="tl-title">Submit & Iterate</div>
+      <div class="tl-body">
+        <p>Prepare the submission PR with all required files, submit participant form, then continue iterating through April 30.</p>
+        <ul>
+          <li>Create folder: records/track_10min_16mb/YYYY-MM-DD_DescriptiveName/</li>
+          <li>Write README.md with detailed approach, ablation table, multi-seed results</li>
+          <li>Create submission.json (name, github_id, val_bpb, artifact_bytes)</li>
+          <li>Include self-contained train_gpt.py + requirements.txt + train logs</li>
+          <li>Open PR on openai/parameter-golf (add only your records folder)</li>
+          <li>Submit participant form for attribution + OpenAI recruitment</li>
+          <li>Continue monitoring community + iterating through deadline</li>
+        </ul>
+        <span class="tl-bpb">Ship it</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ==================== TARGET ARCHITECTURE ==================== -->
+<section id="architecture">
+  <div class="section-label">Target</div>
+  <h2>Target Architecture (SOTA+ Stack)</h2>
+  <p class="section-desc">The architecture we're building toward &mdash; the current SOTA stack plus our novel improvements.</p>
+
+  <div class="arch-box">
+<span class="note">// Target: 11-layer GPT, ~27M params, &lt;1.115 bpb</span>
+
+<span class="layer">Embedding</span>       vocab=<span class="param">1024</span>, dim=<span class="param">512</span>, tied, FP16 export
+                  + <span class="param">SmearGate</span> (per-dim gate blending prev token)
+                  + <span class="param">BigramHash</span>(3072 buckets, dim=128)
+
+<span class="layer">Transformer</span>     <span class="param">11</span> layers, U-Net skip (5 encoder + 6 decoder)
+  <span class="layer">Attention</span>     <span class="param">8</span> heads, <span class="param">4</span> KV heads (GQA), head_dim=64
+                  <span class="param">Partial RoPE</span>: 16/64 dims get rotary encoding
+                  QK RMSNorm, learnable q_gain
+                  <span class="param">XSA</span> on layers 7-10 (GQA-aware, zero-alloc)
+  <span class="layer">MLP</span>           <span class="param">3x</span> expansion (hidden=1536)
+                  <span class="param">LeakyReLU(0.5)&sup2;</span> activation
+  <span class="layer">Norm</span>          RMSNorm &times; <span class="param">LN Scale 1/&radic;(L+1)</span>
+  <span class="layer">Residual</span>      attn_scale + mlp_scale + resid_mix + skip_weights
+
+<span class="layer">Optimizer</span>       Muon (matrices lr=0.025, mom=0.99, WD=0.04)
+                  AdamW (embed lr=0.035, scalar lr=0.025, WD=0.04)
+                  Momentum warmup 0.92&rarr;0.99 over 1500 steps
+<span class="layer">Training</span>        batch=786K tokens, seq_len=2048, warmdown=3500
+                  OrthoInit + muP projections, grad_clip=0.3
+                  <span class="param">EMA</span>(0.997/step) + <span class="param">Tight SWA</span>(50 steps, scale&lt;0.2)
+                  Late QAT: STE int6 when LR scale &lt; 0.15
+                  FlashAttention 3
+                  ~7,100 steps in 600s (~84ms/step)
+
+<span class="layer">Quantization</span>    Block weights: <span class="param">GPTQ-lite int6</span> (5 clip percentiles)
+                  Embeddings: <span class="param">FP16</span> passthrough
+                  Control tensors: <span class="param">fp32</span>
+                  Compression: <span class="param">lzma</span>
+                  Artifact: ~15.5-15.9 MB
+
+<span class="layer">Evaluation</span>      Sliding window stride=64
+                  <span class="param">Legal Score-First TTT</span>
+                  &rarr; 1,893 chunks &times; 32K tokens
+                  &rarr; Score (inference), then Train (3ep SGD lr=0.002)
+                  &rarr; ~530s total eval time
+  </div>
+
+  <h3 style="margin-top:2.5rem">Parameter Budget Breakdown</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Params</th>
+          <th>Precision</th>
+          <th>Raw Bytes</th>
+          <th>Compressed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Token Embedding (tied)</td>
+          <td>524K</td>
+          <td>FP16</td>
+          <td>~1.0 MB</td>
+          <td>~0.9 MB</td>
+        </tr>
+        <tr>
+          <td>Attention (Q,K,V,O) &times; 11</td>
+          <td>~11.5M</td>
+          <td>Int6 + fp16 scales</td>
+          <td>~9.5 MB</td>
+          <td>~7.0 MB</td>
+        </tr>
+        <tr>
+          <td>MLP (fc, proj) &times; 11</td>
+          <td>~11.8M</td>
+          <td>Int6 + fp16 scales</td>
+          <td>~9.7 MB</td>
+          <td>~7.0 MB</td>
+        </tr>
+        <tr>
+          <td>BigramHash</td>
+          <td>~393K</td>
+          <td>FP16</td>
+          <td>~0.8 MB</td>
+          <td>~0.6 MB</td>
+        </tr>
+        <tr>
+          <td>Control tensors + norms</td>
+          <td>~50K</td>
+          <td>FP32</td>
+          <td>~0.2 MB</td>
+          <td>~0.1 MB</td>
+        </tr>
+        <tr style="font-weight:600">
+          <td>Total</td>
+          <td>~27M</td>
+          <td>Mixed</td>
+          <td>~21 MB</td>
+          <td>~15.6 MB</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ==================== COMMANDS ==================== -->
+<section id="commands">
+  <div class="section-label">Reference</div>
+  <h2>Key Commands</h2>
+  <p class="section-desc">Copy-paste ready commands for every stage of the workflow.</p>
+
+  <h3>Local Setup (Mac Apple Silicon)</h3>
+  <div class="code-block">
+<span class="comment"># Clone and setup</span>
+<span class="cmd">git clone</span> https://github.com/openai/parameter-golf.git
+<span class="cmd">cd</span> parameter-golf
+<span class="cmd">python3 -m venv</span> .venv && <span class="cmd">source</span> .venv/bin/activate
+<span class="cmd">pip install</span> mlx numpy sentencepiece huggingface-hub datasets tqdm
+
+<span class="comment"># Download dataset (small subset for local testing)</span>
+<span class="cmd">python3</span> data/cached_challenge_fineweb.py <span class="flag">--variant</span> <span class="val">sp1024</span> <span class="flag">--train-shards</span> <span class="val">1</span>
+
+<span class="comment"># Run MLX smoke test (200 iterations)</span>
+<span class="flag">RUN_ID</span>=<span class="val">mlx_smoke</span> \
+<span class="flag">ITERATIONS</span>=<span class="val">200</span> \
+<span class="flag">TRAIN_BATCH_TOKENS</span>=<span class="val">8192</span> \
+<span class="flag">VAL_LOSS_EVERY</span>=<span class="val">0</span> \
+<span class="flag">VAL_BATCH_SIZE</span>=<span class="val">8192</span> \
+<span class="cmd">python3</span> train_gpt_mlx.py
+  </div>
+
+  <h3 style="margin-top:2rem">Runpod: 1xH100 (Iteration)</h3>
+  <div class="code-block">
+<span class="comment"># SSH into pod, clone repo</span>
+<span class="cmd">cd</span> /workspace
+<span class="cmd">git clone</span> https://github.com/openai/parameter-golf.git && <span class="cmd">cd</span> parameter-golf
+
+<span class="comment"># Download full dataset</span>
+<span class="cmd">python3</span> data/cached_challenge_fineweb.py <span class="flag">--variant</span> <span class="val">sp1024</span>
+
+<span class="comment"># Train on 1xH100</span>
+<span class="flag">RUN_ID</span>=<span class="val">experiment_v1</span> \
+<span class="flag">DATA_PATH</span>=<span class="val">./data/datasets/fineweb10B_sp1024/</span> \
+<span class="flag">TOKENIZER_PATH</span>=<span class="val">./data/tokenizers/fineweb_1024_bpe.model</span> \
+<span class="flag">VOCAB_SIZE</span>=<span class="val">1024</span> \
+<span class="cmd">torchrun</span> <span class="flag">--standalone --nproc_per_node</span>=<span class="val">1</span> train_gpt.py
+  </div>
+
+  <h3 style="margin-top:2rem">Runpod: 8xH100 SXM (Final Validation)</h3>
+  <div class="code-block">
+<span class="comment"># Final run: must complete in &lt;600s</span>
+<span class="flag">RUN_ID</span>=<span class="val">final_seed1337</span> \
+<span class="flag">SEED</span>=<span class="val">1337</span> \
+<span class="flag">DATA_PATH</span>=<span class="val">./data/datasets/fineweb10B_sp1024/</span> \
+<span class="flag">TOKENIZER_PATH</span>=<span class="val">./data/tokenizers/fineweb_1024_bpe.model</span> \
+<span class="flag">VOCAB_SIZE</span>=<span class="val">1024</span> \
+<span class="cmd">torchrun</span> <span class="flag">--standalone --nproc_per_node</span>=<span class="val">8</span> train_gpt.py
+
+<span class="comment"># Repeat with SEED=42 and SEED=2025 for statistical significance</span>
+  </div>
+
+  <h3 style="margin-top:2rem">Verification Checks</h3>
+  <div class="code-block">
+<span class="comment"># Check artifact size (must be &lt; 16,000,000 bytes)</span>
+<span class="cmd">python3</span> -c "
+import os
+code = len(open('train_gpt.py','rb').read())
+model = os.path.getsize('final_model.int8.ptz')
+total = code + model
+print(f'Code: {code:,} bytes')
+print(f'Model: {model:,} bytes')
+print(f'Total: {total:,} bytes')
+print(f'Under limit: {total < 16_000_000}')
+"
+  </div>
+</section>
+
+<!-- ==================== SUBMISSION ==================== -->
+<section id="submission">
+  <div class="section-label">Deliverables</div>
+  <h2>Submission Checklist</h2>
+  <p class="section-desc">Everything needed for a valid leaderboard submission.</p>
+
+  <div class="strat-grid">
+    <div class="strat-card">
+      <h4>Required Files</h4>
+      <ul>
+        <li><strong>README.md</strong> &mdash; Approach, ablations, multi-seed results</li>
+        <li><strong>submission.json</strong> &mdash; name, github_id, val_bpb, metadata</li>
+        <li><strong>train_gpt.py</strong> &mdash; Self-contained, must compile and run</li>
+        <li><strong>requirements.txt</strong> &mdash; Additional dependencies</li>
+        <li><strong>Train logs</strong> &mdash; 3+ seeds showing p &lt; 0.01</li>
+      </ul>
+    </div>
+    <div class="strat-card">
+      <h4>Acceptance Criteria</h4>
+      <ul>
+        <li>Beat SOTA by &ge; 0.005 nats</li>
+        <li>Statistical significance: p &lt; 0.01</li>
+        <li>Artifact &lt; 16,000,000 bytes</li>
+        <li>Training &lt; 600s on 8xH100 SXM</li>
+        <li>Evaluation &lt; 600s additional</li>
+        <li>No network calls during train/eval</li>
+        <li>Fully reproducible from fresh clone</li>
+      </ul>
+    </div>
+    <div class="strat-card">
+      <h4>PR Format</h4>
+      <ul>
+        <li>Fork openai/parameter-golf</li>
+        <li>Add folder to records/track_10min_16mb/</li>
+        <li>Folder name: YYYY-MM-DD_DescriptiveName</li>
+        <li>Only add files in your folder (no other changes)</li>
+        <li>Clear PR title and description</li>
+      </ul>
+    </div>
+    <div class="strat-card">
+      <h4>Key Resources</h4>
+      <ul>
+        <li><a href="https://github.com/openai/parameter-golf" style="color:var(--accent2)">GitHub Repository</a></li>
+        <li><a href="https://discord.com/invite/openai" style="color:var(--accent2)">Discord (#parameter-golf)</a></li>
+        <li><a href="https://openai.com/index/parameter-golf/#credit-form" style="color:var(--accent2)">Compute Grant Application</a></li>
+        <li><a href="https://jobs.ashbyhq.com/openai/form/open-ai-challenge-parameter-golf" style="color:var(--accent2)">Participant Form</a></li>
+        <li><a href="https://openai.com/index/parameter-golf/" style="color:var(--accent2)">Challenge Page</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:3rem">Cost Estimate</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>GPU Config</th><th>$/hr</th><th>Per 10-min Run</th><th>Use For</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1xH100</td><td>~$3</td><td>~$0.50</td><td>Rapid iteration (50-100 runs)</td></tr>
+        <tr><td>1xA100</td><td>~$1.50</td><td>~$0.25</td><td>Budget iteration</td></tr>
+        <tr><td>8xH100 SXM</td><td>~$20</td><td>~$3.50</td><td>Final validation only (3-5 runs)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="color:var(--text-dim);font-size:0.85rem;margin-top:0.75rem">
+    Estimated total budget: ~$50-100 for iteration + ~$20 for final validation = <strong>~$70-120</strong>.
+    Apply for the $1M compute grant pool to offset costs.
+  </p>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <p>Parameter Golf Battle Plan &mdash; Built for the <a href="https://openai.com/index/parameter-golf/">OpenAI Model Craft Challenge</a></p>
+  <p style="margin-top:0.5rem;font-size:0.75rem;color:#555">Deadline: April 30, 2026 &middot; 16MB &middot; 10 minutes &middot; 8xH100</p>
+</footer>
+
+<!-- ==================== SCROLL SPY ==================== -->
+<script>
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-30% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
